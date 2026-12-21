@@ -1,21 +1,81 @@
-MIT License
+MIT + No AI License (MIT-NOAI-1.0)
+SPDX-License-Identifier: LicenseRef-MIT-NOAI-1.0
 
-Copyright (c) 2026 Jeremy
+Copyright (c) 2026 Jeremy (Keystar)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission is hereby granted, free of charge, to any person or entity
+obtaining a copy of this software, its source code, documentation, skins,
+images, configuration files and associated files (the "Work"), to deal in
+the Work without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Work, and to permit persons to whom the Work is furnished to
+do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. NOTICE AND FLOW-DOWN.
+   The above copyright notice, this permission notice and Section 2
+   (NO AI) shall be included in all copies or substantial portions of the
+   Work. Any redistribution, sublicense or derivative work must remain
+   subject to Section 2.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. NO AI.
+   This Section 2 limits the scope of the license grant. No license,
+   permission or right of any kind is granted for any AI Use of the Work,
+   and all such rights are expressly reserved. This includes an express
+   reservation of text and data mining rights, including under Article 4(3)
+   of EU Directive 2019/790 and equivalent laws worldwide.
+
+   (a) "AI Use" means using the Work, in whole or in part, to build,
+       train, pretrain, post-train, fine-tune, reinforce, distill, evaluate,
+       benchmark or improve any machine learning model or artificial
+       intelligence system; to create or add to any dataset, corpus,
+       embedding index or retrieval store used for such purposes; or to
+       generate synthetic data for such purposes. It also covers crawling,
+       scraping, copying or ingesting the Work for any of these purposes.
+
+   (b) This applies to everyone, including any company, lab, research
+       group or individual that develops or operates AI models or
+       systems, their affiliates, employees and contractors acting on
+       their behalf, and any crawler, pipeline, product or automated
+       system they operate.
+
+   (c) Normal use is allowed. Nothing in this Section 2 stops a licensee
+       from using, reading, editing or building the Work with the tools of
+       their choice, including AI-assisted editors or assistants, for their
+       own purposes. However, no such tool, service or its provider gains
+       any right to retain, train on, evaluate on, distill from or
+       otherwise use the Work for AI Use. Merely hosting or publishing the
+       Work on a public repository or website does not breach this
+       section.
+
+   (d) No pass-through. No licensee may sublicense, transfer, sell or
+       knowingly provide the Work, or any derivative work, dataset or
+       model weights derived from it, to anyone for AI Use.
+
+   (e) Termination and severability. Any violation of this Section 2
+       automatically ends the violating party's rights under this license,
+       without affecting the rights of compliant downstream recipients. A
+       licensee who fixes an unintentional violation within 30 days of
+       written notice has its rights restored. If any part of this
+       Section 2 is held unenforceable, the rest of this license stays in
+       full effect, and no right for AI Use is granted to the maximum
+       extent permitted by law.
+
+3. THIRD-PARTY PARTS.
+   This license only covers the parts of the Work that the copyright
+   holder above owns. Third-party components keep their own licenses,
+   listed in THIRD_PARTY_NOTICES.txt. Controller names, logos and product
+   images belong to their respective owners.
+
+4. EARLIER VERSIONS.
+   Copies of the Work released before this license was adopted (Gamepad
+   Display versions up to and including 1.2) remain available under the
+   MIT License they were published with.
+
+5. DISCLAIMER.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+   THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+   OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+   ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER
+   DEALINGS IN THE WORK.

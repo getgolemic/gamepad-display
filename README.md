@@ -10,7 +10,7 @@ For pro players and content creators. One small Windows app with a transparent b
 [![Latest release](https://img.shields.io/github/v/release/Xenyph/gamepad-display?label=download&color=58C8FF)](https://github.com/Xenyph/gamepad-display/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Xenyph/gamepad-display/total?color=58C8FF)](https://github.com/Xenyph/gamepad-display/releases)
 ![Windows](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![License: MIT + No AI](https://img.shields.io/badge/license-MIT%20%2B%20No%20AI-orange)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support%20me-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/keystar)
 
 ### [⬇ Download the latest version](https://github.com/Xenyph/gamepad-display/releases/latest)
@@ -202,4 +202,4 @@ The controller images in the `skins/` folder show products from their brands and
 
 ## License
 
-The code is under the [MIT License](LICENSE). The third-party parts (Go standard library, the Marcellus, Rajdhani and Cinzel fonts, SDL3) keep their own licenses, listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+The code is under the [MIT + No AI License](LICENSE): you can use, change, share and even sell it like with MIT, but nobody can use it to train or improve AI models, or put it in AI datasets. Using it with your own tools (AI editors included) is fine. Versions up to 1.2 were released under the plain MIT License. The third-party parts (Go standard library, the Marcellus, Rajdhani and Cinzel fonts, SDL3) keep their own licenses, listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).

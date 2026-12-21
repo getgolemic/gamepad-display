@@ -87,4 +87,4 @@ Controller photos and renders are not included in this project. Any skin images 
 
 ## License
 
-The Gamepad Display source code is released under the [MIT License](LICENSE). Third-party components (the Go standard library and the Marcellus font) keep their own licenses. See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+The Gamepad Display source code is released under the [MIT + No AI License](LICENSE) (MIT terms, but no use for training or improving AI models). Third-party components (the Go standard library and the Marcellus font) keep their own licenses. See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
