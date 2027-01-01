@@ -9,4 +9,4 @@ config.json
 *.exe
 
 # --- Local working folders ---
-Claude outputs/
+* outputs/
