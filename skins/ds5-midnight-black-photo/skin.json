@@ -1,6 +1,6 @@
 {
  "id": "ds5-midnight-black-photo",
- "name": "Sony DualSense 5 Midnight Black",
+ "name": "Sony DualSense Midnight Black",
  "family": "sony-dualsense-5",
  "variant": "Midnight Black",
  "type": "image",
@@ -232,5 +232,5 @@
   }
  ],
  "brand": "Sony",
- "model": "DualSense 5"
+ "model": "DualSense"
 }

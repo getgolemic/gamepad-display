@@ -3,9 +3,9 @@
   'use strict';
   const H = window.GDHistory;
   const STYLES = {
-    dark: { name: 'Dark', accent: '#e5484d' },
-    white: { name: 'White', accent: '#e5484d' },
-    black: { name: 'Black', accent: '#e5484d' },
+    dark: { get name() { return window.GDI18n ? GDI18n.t('theme_dark') : 'Dark'; }, accent: '#e5484d' },
+    white: { get name() { return window.GDI18n ? GDI18n.t('theme_white') : 'White'; }, accent: '#e5484d' },
+    black: { get name() { return window.GDI18n ? GDI18n.t('theme_black') : 'Black'; }, accent: '#e5484d' },
     cyberpunk: { name: 'Cyberpunk 2077', accent: '#FEE801' },
     ff: { name: 'Final Fantasy', accent: '#58C8FF' },
     wow: { name: 'World of Warcraft', accent: '#F8B700' },

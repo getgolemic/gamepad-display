@@ -40,7 +40,7 @@ func TestCheckGitHubRealAnswer(t *testing.T) {
 	releasesAPI = s.URL
 	got = checkGitHub()
 	s.Close()
-	if got.State != "available" || got.Latest != "99.0" || got.URL != "https://github.com/Xenyph/gamepad-display/releases/tag/v99.0" {
+	if got.State != "available" || got.Latest != "99.0" || got.URL != "https://github.com/getgolemic/gamepad-display/releases/tag/v99.0" {
 		t.Fatalf("newer version: got %+v", got)
 	}
 }

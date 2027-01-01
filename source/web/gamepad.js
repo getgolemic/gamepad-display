@@ -1,3 +1,14 @@
+// Every request the app's own pages send that changes something carries this header; the
+// app refuses changes without it, so other websites can't change settings or quit the app.
+(function () {
+  const f = window.fetch.bind(window);
+  window.fetch = (url, opts) => {
+    opts = opts || {};
+    const m = (opts.method || 'GET').toUpperCase();
+    if (m !== 'GET' && m !== 'HEAD') opts.headers = Object.assign({}, opts.headers || {}, { 'X-Gamepad-Display': '1' });
+    return f(url, opts);
+  };
+})();
 /* Gamepad Display: shared controller definitions, SVG renderer and input feed.
    Used by both the app window and the OBS overlay. */
 (function () {
@@ -90,6 +101,8 @@
       skinColors: true,
     },
     // Input history (move list, /history): its own style, independent of the app theme
+    // Gyro (controllers with motion sensors): tilt the overlay and/or the aim dot (/gyro)
+    gyro: { tilt: false, tiltStrength: 100, arrows: false, leanStyle: 'arrows', leanColor: 'auto', aim: false, aimSens: 100, aimReturn: 'medium', trail: true, size: 100, zero: 0 },
     history: { style: 'dark', accent: 'app', labels: 'auto', dir: 'top', time: 'ms', count: 10, size: 100, dirs: true, fade: true },
     extras: {},
     skins: {},
@@ -101,6 +114,7 @@
     const out = Object.assign({}, DEFAULTS, c);
     out.overlay = Object.assign({}, DEFAULTS.overlay, c.overlay || {});
     out.history = Object.assign({}, DEFAULTS.history, c.history || {});
+    out.gyro = Object.assign({}, DEFAULTS.gyro, c.gyro || {});
     out.extras = Object.assign({}, c.extras || {});
     out.skins = Object.assign({}, c.skins || {});
     return out;
@@ -321,7 +335,7 @@
     if (!skinCssInjected) { skinCssInjected = true; const st = document.createElement('style'); st.textContent = SKIN_CSS; document.head.appendChild(st); }
     const skin = def.skinData, base = skin.base, o = cfg.overlay;
     if (opt.thumb) {
-      el.innerHTML = `<img class="gd-thumb-img" src="${base + skin.image.src}" alt="">`;
+      el.innerHTML = `<img class="gd-thumb-img" src="${base + skin.image.src}" alt="" loading="lazy" decoding="async">`;
       return () => {};
     }
     const own = o.skinColors !== false;
@@ -539,13 +553,14 @@
   // ---------- input feed ----------
   // Server (XInput) first; falls back to the browser Gamepad API (e.g. PS controllers without XInput).
   function connect(handlers) {
-    let serverConnected = false, rafOn = false, es, lastTouch = null;
+    let serverConnected = false, rafOn = false, es, lastTouch = null, lastMotion = null;
     const open = () => {
       es = new EventSource(handlers.app ? '/events?app=1' : '/events');
       es.addEventListener('config', (e) => handlers.config && handlers.config(JSON.parse(e.data)));
       es.addEventListener('state', (e) => {
         const s = JSON.parse(e.data);
         lastTouch = s.t || null;
+        lastMotion = s.m || null;
         serverConnected = s.c;
         if (s.c) handlers.state(s, 'xinput');
         else if (!pollBrowser()) handlers.state(s, 'none');
@@ -563,7 +578,7 @@
       for (const k of ['lx', 'ly', 'rx', 'ry']) {
         if (Math.abs(a[k] - b[k]) > JIT || (a[k] !== b[k] && EDGE(b[k]))) return true;
       }
-      return a.b !== b.b || a.lt !== b.lt || a.rt !== b.rt || JSON.stringify(a.t) !== JSON.stringify(b.t);
+      return a.b !== b.b || a.lt !== b.lt || a.rt !== b.rt || JSON.stringify(a.t) !== JSON.stringify(b.t) || JSON.stringify(a.m) !== JSON.stringify(b.m);
     }
     function readBrowser() {
       const pads = navigator.getGamepads ? navigator.getGamepads() : [];
@@ -573,7 +588,7 @@
         const order = [['A', 0], ['B', 1], ['X', 2], ['Y', 3], ['LB', 4], ['RB', 5], ['View', 8], ['Menu', 9], ['LS', 10], ['RS', 11], ['Up', 12], ['Down', 13], ['Left', 14], ['Right', 15], ['Guide', 16]];
         let b = 0; for (const [n, i] of order) if (on(i)) b |= BITS[n];
         const ax = (i) => Math.round((p.axes[i] || 0) * 32767);
-        return { c: true, s: p.index, b, lt: Math.round(v(6) * 255), rt: Math.round(v(7) * 255), lx: ax(0), ly: -ax(1), rx: ax(2), ry: -ax(3), t: lastTouch, browser: true };
+        return { c: true, s: p.index, b, lt: Math.round(v(6) * 255), rt: Math.round(v(7) * 255), lx: ax(0), ly: -ax(1), rx: ax(2), ry: -ax(3), t: lastTouch, m: lastMotion, browser: true };
       }
       return null;
     }

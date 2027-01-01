@@ -139,6 +139,13 @@ func readSonyPad(d hidDev, done chan<- string) {
 		if err := syscall.ReadFile(h, buf, &n, nil); err != nil || n == 0 {
 			return
 		}
+		if gyroOn.Load() { // gyro only while a gyro option is on
+			if m, ok := parseSonyMotion(d.kind, buf[:n]); ok {
+				setSonyMotion(m)
+			}
+		} else if getSonyMotion().On {
+			setSonyMotion(Motion{})
+		}
 		tp, ok := parseSony(d.kind, buf[:n])
 		if !ok {
 			if !asked && buf[0] == 0x01 && n < 30 {
@@ -170,6 +177,7 @@ func touchLoop() {
 				delete(open, p)
 				if len(open) == 0 {
 					setTouch(Touch{})
+					setSonyMotion(Motion{})
 				}
 			case <-timeout:
 				break wait

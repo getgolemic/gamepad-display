@@ -1,0 +1,227 @@
+{
+ "id": "machenike-f1-white-photo",
+ "name": "Machenike F1",
+ "family": "machenike-f1",
+ "variant": "White",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 637
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#4a9fe0",
+  "label": "#2b2d33",
+  "body": "#c9cacc",
+  "edge": "#6c6d70"
+ },
+ "highlight": {
+  "color": "#4a9fe0",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#4a9fe0",
+  "label": "#2b2d33",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#c9cacc",
+   "edge": "#6c6d70",
+   "fill": "#4a9fe0",
+   "label": "#2b2d33",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "ML",
+   "label": "ML"
+  },
+  {
+   "id": "MR",
+   "label": "MR"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "MR",
+   "shape": "overlay",
+   "src": "key_mr.png",
+   "x": 504,
+   "y": 143,
+   "extra": true,
+   "label": "MR"
+  },
+  {
+   "id": "ML",
+   "shape": "overlay",
+   "src": "key_ml.png",
+   "x": 231,
+   "y": 143,
+   "extra": true,
+   "label": "ML"
+  },
+  {
+   "id": "Guide",
+   "shape": "overlay",
+   "src": "key_guide.png",
+   "x": 346,
+   "y": 154
+  },
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    627.5,
+    204.5
+   ],
+   "r": 25
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    575,
+    256
+   ],
+   "r": 25
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    679,
+    256
+   ],
+   "r": 25
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    627.5,
+    307
+   ],
+   "r": 25
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    317.5,
+    235.5
+   ],
+   "r": 16,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    462.5,
+    235.5
+   ],
+   "r": 16,
+   "label": "Menu"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    268,
+    360
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    513,
+    360
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 70,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 123,
+   "y": 181
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 122,
+   "y": 253
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 83,
+   "y": 221
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 155,
+   "y": 221
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 548,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    151,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    630,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Machenike",
+ "model": "F1",
+ "default": true
+}

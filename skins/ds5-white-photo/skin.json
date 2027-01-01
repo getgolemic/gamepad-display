@@ -1,6 +1,6 @@
 {
  "id": "ds5-white-photo",
- "name": "Sony DualSense 5 White",
+ "name": "Sony DualSense White",
  "family": "sony-dualsense-5",
  "variant": "White",
  "type": "image",
@@ -232,6 +232,6 @@
   }
  ],
  "brand": "Sony",
- "model": "DualSense 5",
+ "model": "DualSense",
  "default": true
 }

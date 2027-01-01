@@ -33,6 +33,7 @@ var (
 	appURL     = fmt.Sprintf("http://127.0.0.1:%d/", port)
 	overlayURL = fmt.Sprintf("http://127.0.0.1:%d/overlay", port)
 	historyURL = fmt.Sprintf("http://127.0.0.1:%d/history", port)
+	gyroURL    = fmt.Sprintf("http://127.0.0.1:%d/gyro-aimpoint", port)
 )
 
 // ---------- input state ----------
@@ -52,6 +53,7 @@ type PadState struct {
 	Dev       string  `json:"d"` // id of the controller being shown ("x0".."x3" XInput, "s:<name>" SDL3)
 	Name      string  `json:"n"` // its name, for the status badge
 	T         Touch   `json:"t"` // touchpad fingers (Sony pads over HID)
+	M         Motion  `json:"m"` // gyro + accelerometer, only while a gyro option is on (motion.go)
 }
 
 // ---------- event hub (Server-Sent Events) ----------
@@ -90,7 +92,6 @@ func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Type", "text/event-stream")
 	w.Header().Set("Cache-Control", "no-cache")
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 	c := make(chan []byte, 64)
 	isApp := r.URL.Query().Get("app") == "1"
 	h.mu.Lock()
@@ -184,7 +185,7 @@ type Device struct {
 func (c *config) path() string { return filepath.Join(baseDir, "config.json") }
 
 func (c *config) load() {
-	b, err := os.ReadFile(c.path())
+	b, err := readCapped(c.path(), 2<<20)
 	if err != nil || !json.Valid(b) {
 		b = []byte("{}")
 	}
@@ -201,6 +202,8 @@ func (c *config) set(b []byte) {
 	if p.Device == "" && p.Player >= 1 && p.Player <= 4 {
 		p.Device = fmt.Sprintf("x%d", p.Player-1)
 	}
+	setGyroWanted(b)
+	setUILang(b)
 	c.mu.Lock()
 	c.raw = b
 	c.device = p.Device
@@ -263,6 +266,9 @@ func main() {
 	})
 	mux.HandleFunc("/overlay", func(w http.ResponseWriter, r *http.Request) { serveFile(w, sub, "overlay.html") })
 	mux.HandleFunc("/history", func(w http.ResponseWriter, r *http.Request) { serveFile(w, sub, "history.html") })
+	// the gyro aimpoint (aim dot) OBS source; /gyro is its first name, kept so old links work
+	mux.HandleFunc("/gyro-aimpoint", func(w http.ResponseWriter, r *http.Request) { serveFile(w, sub, "gyro.html") })
+	mux.HandleFunc("/gyro", func(w http.ResponseWriter, r *http.Request) { serveFile(w, sub, "gyro.html") })
 	mux.HandleFunc("/events", h.serve)
 	mux.HandleFunc("/api/config", func(w http.ResponseWriter, r *http.Request) {
 		switch r.Method {
@@ -361,12 +367,13 @@ func main() {
 	})
 	mux.HandleFunc("/api/info", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]string{
-			"overlay": overlayURL, "history": historyURL, "folder": filepath.Join(baseDir, "controllers"), "version": version,
+		json.NewEncoder(w).Encode(map[string]any{
+			"overlay": overlayURL, "history": historyURL, "gyro": gyroURL, "folder": filepath.Join(baseDir, "controllers"), "version": version,
+			"store": storeBuild,
 		})
 	})
 
-	srv := &http.Server{Handler: localOnly(mux)}
+	srv := &http.Server{Handler: guard(mux), ReadHeaderTimeout: 10 * time.Second}
 	go func() { log.Println(srv.Serve(ln)) }()
 
 	go pollInput(cfg, h)
@@ -377,22 +384,7 @@ func main() {
 	runTray() // blocks until Quit
 }
 
-const version = "1.2"
-
-// localOnly rejects requests that do not target this machine (DNS rebinding guard).
-func localOnly(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		host := r.Host
-		if i := strings.LastIndex(host, ":"); i >= 0 {
-			host = host[:i]
-		}
-		if host != "127.0.0.1" && host != "localhost" {
-			http.Error(w, "forbidden", 403)
-			return
-		}
-		next.ServeHTTP(w, r)
-	})
-}
+const version = "1.3"
 
 func serveFile(w http.ResponseWriter, fsys fs.FS, name string) {
 	b, err := fs.ReadFile(fsys, name)
@@ -410,7 +402,7 @@ func jsonFiles(dir string) []byte {
 	files, _ := filepath.Glob(filepath.Join(baseDir, dir, "*.json"))
 	out := []json.RawMessage{}
 	for _, f := range files {
-		b, err := os.ReadFile(f)
+		b, err := readCapped(f, 1<<20)
 		if err == nil && json.Valid(b) {
 			out = append(out, b)
 		} else {
@@ -463,7 +455,7 @@ func userSkins() []byte {
 	}
 	out := []map[string]any{}
 	for _, f := range files {
-		b, err := os.ReadFile(f)
+		b, err := readCapped(f, 1<<20)
 		var m map[string]any
 		if err != nil || json.Unmarshal(b, &m) != nil {
 			log.Println("skipping skin", f)
@@ -507,9 +499,22 @@ func changed(last, s PadState) bool {
 }
 
 // pollInput reads XInput at 125 Hz and publishes only when something changed.
+func sameDevices(a, b []Device) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+	return true
+}
+
 func pollInput(cfg *config, h *hub) {
 	var last PadState
 	var lastDevs []byte
+	var lastList []Device
 	first := true
 	t := time.NewTicker(8 * time.Millisecond)
 	defer t.Stop()
@@ -519,11 +524,15 @@ func pollInput(cfg *config, h *hub) {
 		if devs == nil {
 			devs = []Device{}
 		}
-		if d, _ := json.Marshal(devs); string(d) != string(lastDevs) {
+		if lastDevs == nil || !sameDevices(devs, lastList) {
+			d, _ := json.Marshal(devs)
 			h.publish("devices", d)
-			lastDevs = d
+			lastDevs, lastList = d, append([]Device(nil), devs...)
 		}
 		s.T = getTouch(s.Dev)
+		if !s.M.On && gyroOn.Load() {
+			s.M = getSonyMotion() // PlayStation pads: read from their own reports (touch_windows.go)
+		}
 		if first || changed(last, s) {
 			b, _ := json.Marshal(s)
 			h.publish("state", b)

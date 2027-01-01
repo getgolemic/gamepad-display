@@ -10,6 +10,8 @@ package main
 
 import (
 	"bufio"
+	"errors"
+	"io/fs"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -26,6 +28,12 @@ var (
 func setupDirs(exeDir, localAppData string) {
 	appDir, baseDir = exeDir, exeDir
 	installed, installAllUsers = false, false
+	if storeBuild { // Microsoft Store version: bundled files in the package, the user's own in its data folder
+		if d := storeDataDir(localAppData); d != "" {
+			baseDir = d
+		}
+		return
+	}
 	f, err := os.Open(filepath.Join(exeDir, "install.ini"))
 	if err != nil {
 		return
@@ -53,27 +61,31 @@ func skinDirs() []string {
 	return dirs
 }
 
-// skinFS serves /skins/<folder>/<file> from the first skin folder that has it.
-type multiDir []http.Dir
+// skinFS serves /skins/<folder>/<file> from the first skin folder that has it, and never
+// anything outside those folders (see openInside).
+type multiDir []string
 
 func (m multiDir) Open(name string) (http.File, error) {
 	var first error
 	for _, d := range m {
-		f, err := d.Open(name)
+		f, err := openInside(d, name)
 		if err == nil {
 			return f, nil
 		}
-		if first == nil {
+		if first == nil || errors.Is(first, fs.ErrNotExist) {
 			first = err
 		}
 	}
-	return nil, first
+	if errors.Is(first, errOutside) {
+		return nil, fs.ErrPermission
+	}
+	return nil, fs.ErrNotExist
 }
 
 func skinFS() http.FileSystem {
 	var m multiDir
 	for _, d := range skinDirs() {
-		m = append(m, http.Dir(d))
+		m = append(m, d)
 	}
 	return m
 }

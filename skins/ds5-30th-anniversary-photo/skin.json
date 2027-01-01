@@ -1,6 +1,6 @@
 {
  "id": "ds5-30th-anniversary-photo",
- "name": "Sony DualSense 5 30th Anniversary",
+ "name": "Sony DualSense 30th Anniversary",
  "family": "sony-dualsense-5",
  "variant": "30th Anniversary",
  "type": "image",
@@ -232,5 +232,5 @@
   }
  ],
  "brand": "Sony",
- "model": "DualSense 5"
+ "model": "DualSense"
 }
