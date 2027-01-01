@@ -154,15 +154,73 @@ func sdlLoop() {
 		log.Printf("sdl: SDL %d.%d.%d ready", int32(v)/1000000, int32(v)/1000%1000, int32(v)%1000)
 	}
 	gpName := p("SDL_GetGamepadName")
+	// Motion sensors (gyro + accelerometer): optional, only switched on while a gyro option is on
+	hasSensor, setSensor, sensorData := p("SDL_GamepadHasSensor"), p("SDL_SetGamepadSensorEnabled"), p("SDL_GetGamepadSensorData")
+	sensorsOK := hasSensor != 0 && setSensor != 0 && sensorData != 0
 	type opened struct {
-		id   uint32
-		gp   uintptr
-		name string
+		id       uint32
+		gp       uintptr
+		name     string
+		sensOn   bool // sensors switched on for this pad
+		gyro, ac int  // SDL sensor types used (0 = none)
+	}
+	// SDL_SensorType: ACCEL 1, GYRO 2, ACCEL_L 3, GYRO_L 4, ACCEL_R 5, GYRO_R 6. A Joy-Con pair
+	// may only report the left/right halves' sensors: the right Joy-Con (the aiming hand) wins.
+	pick := func(gp uintptr, types ...int) int {
+		for _, t := range types {
+			if r, _, _ := syscall.SyscallN(hasSensor, gp, uintptr(t)); r&0xff != 0 {
+				return t
+			}
+		}
+		return 0
+	}
+	setMotion := func(o *opened, on bool) {
+		if !sensorsOK || o.sensOn == on {
+			return
+		}
+		if on {
+			o.gyro, o.ac = pick(o.gp, 2, 6, 4), pick(o.gp, 1, 5, 3)
+			if o.gyro == 0 {
+				o.sensOn = true // nothing to switch on: don't ask again
+				return
+			}
+		}
+		for _, t := range []int{o.gyro, o.ac} {
+			if t != 0 {
+				en := uintptr(0)
+				if on {
+					en = 1
+				}
+				syscall.SyscallN(setSensor, o.gp, uintptr(t), en)
+			}
+		}
+		o.sensOn = on
+		if on {
+			log.Printf("sdl: gyro on for %q (gyro sensor %d, accel sensor %d)", o.name, o.gyro, o.ac)
+		}
+	}
+	readMotion := func(o *opened) Motion {
+		if !o.sensOn || o.gyro == 0 {
+			return Motion{}
+		}
+		var g, a [3]float32
+		r, _, _ := syscall.SyscallN(sensorData, o.gp, uintptr(o.gyro), uintptr(unsafe.Pointer(&g[0])), 3)
+		if r&0xff == 0 {
+			return Motion{}
+		}
+		if o.ac != 0 {
+			syscall.SyscallN(sensorData, o.gp, uintptr(o.ac), uintptr(unsafe.Pointer(&a[0])), 3)
+		}
+		return motionFrom(g, a)
 	}
 	var pads []opened
 	skip := map[uint32]bool{} // Sony pads: read by the app's own HID code
 	lastScan := time.Time{}
-	t := time.NewTicker(4 * time.Millisecond)
+	// 250 Hz while an SDL pad is open; with none open, wake 4x a second (new pads are only
+	// looked for once a second anyway), so the loop costs nothing for XInput/PlayStation users.
+	const fast, idle = 4 * time.Millisecond, 250 * time.Millisecond
+	t := time.NewTicker(idle)
+	period := idle
 	for range t.C {
 		syscall.SyscallN(pump)
 		syscall.SyscallN(flush, 0, 0xFFFFFFFF)
@@ -206,7 +264,7 @@ func sdlLoop() {
 							name = gostr(r)
 						}
 					}
-					pads = append(pads, opened{id, g, name})
+					pads = append(pads, opened{id: id, gp: g, name: name})
 					log.Printf("sdl: using %q (id %d)", name, id)
 				}
 				syscall.SyscallN(free, ids)
@@ -214,13 +272,17 @@ func sdlLoop() {
 		}
 		list := make([]sdlEntry, 0, len(pads))
 		seen := map[string]int{}
-		for _, o := range pads {
+		want := gyroOn.Load()
+		for i := range pads {
+			o := &pads[i]
+			setMotion(o, want)
 			seen[o.name]++
 			key := "s:" + o.name
 			if seen[o.name] > 1 {
 				key += fmt.Sprintf("#%d", seen[o.name])
 			}
 			s, tc := readSDLPad(o.gp, button, axis, nPads, nFingers, finger)
+			s.M = readMotion(o)
 			list = append(list, sdlEntry{key: key, name: o.name, state: s, touch: tc})
 		}
 		for i := range list { // number duplicates in the names too: "Joy-Con (L/R) 2"
@@ -233,6 +295,14 @@ func sdlLoop() {
 		sdlMu.Lock()
 		sdlList = list
 		sdlMu.Unlock()
+		next := idle
+		if len(pads) > 0 {
+			next = fast
+		}
+		if next != period {
+			period = next
+			t.Reset(period)
+		}
 	}
 }
 

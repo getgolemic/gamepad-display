@@ -1,6 +1,6 @@
 {
  "id": "ds5-starlight-blue-photo",
- "name": "Sony DualSense 5 Starlight Blue",
+ "name": "Sony DualSense Starlight Blue",
  "family": "sony-dualsense-5",
  "variant": "Starlight Blue",
  "type": "image",
@@ -232,5 +232,5 @@
   }
  ],
  "brand": "Sony",
- "model": "DualSense 5"
+ "model": "DualSense"
 }

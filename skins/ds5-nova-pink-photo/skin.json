@@ -1,6 +1,6 @@
 {
  "id": "ds5-nova-pink-photo",
- "name": "Sony DualSense 5 Nova Pink",
+ "name": "Sony DualSense Nova Pink",
  "family": "sony-dualsense-5",
  "variant": "Nova Pink",
  "type": "image",
@@ -232,5 +232,5 @@
   }
  ],
  "brand": "Sony",
- "model": "DualSense 5"
+ "model": "DualSense"
 }

@@ -21,15 +21,50 @@ import (
 
 const installerName = "GamepadDisplay-Setup.exe"
 
-// installerPrefix is a var only so tests can point it at a local server.
-var installerPrefix = "https://github.com/Xenyph/gamepad-display/releases/download/"
+// The project lives at github.com/getgolemic/gamepad-display. Its old home
+// (Xenyph/gamepad-display) redirects there, so release links from either owner are accepted,
+// and nothing else.
+var releaseOwners = []string{"getgolemic", "Xenyph"}
+
+// installerPrefixes is a var only so tests can point it at a local server.
+var installerPrefixes = ownerPrefixes("/releases/download/")
+
+func ownerPrefixes(suffix string) []string {
+	var out []string
+	for _, o := range releaseOwners {
+		out = append(out, "https://github.com/"+o+"/gamepad-display"+suffix)
+	}
+	return out
+}
+
+func hasAnyPrefix(s string, prefixes []string) bool {
+	for _, p := range prefixes {
+		if strings.HasPrefix(s, p) {
+			return true
+		}
+	}
+	return false
+}
+
+// isReleaseDownload: a file attached to one of this project's GitHub releases.
+func isReleaseDownload(url string) bool { return hasAnyPrefix(url, installerPrefixes) }
+
+// isReleasePage: a page of this project's GitHub releases.
+func isReleasePage(url string) bool { return hasAnyPrefix(url, ownerPrefixes("/releases/")) }
+
+// allowedDownloadHost: GitHub sends release downloads on to its own file hosts; any other
+// host in a redirect is refused.
+func allowedDownloadHost(host string) bool {
+	host = strings.ToLower(host)
+	return host == "github.com" || strings.HasSuffix(host, ".githubusercontent.com")
+}
 
 const maxInstaller = 300 << 20 // 300 MB
 
 // downloadVerified downloads url into dir and returns the file's path, only if its sha256
 // matches digest (hex). Anything that doesn't match is deleted.
 func downloadVerified(url, digest, dir string) (string, error) {
-	if !strings.HasPrefix(url, installerPrefix) {
+	if !isReleaseDownload(url) {
 		return "", errors.New("not a Gamepad Display release download")
 	}
 	if len(digest) != 64 {
@@ -40,7 +75,16 @@ func downloadVerified(url, digest, dir string) (string, error) {
 		return "", err
 	}
 	req.Header.Set("User-Agent", "GamepadDisplay/"+version)
-	resp, err := (&http.Client{Timeout: 5 * time.Minute}).Do(req)
+	client := &http.Client{Timeout: 5 * time.Minute, CheckRedirect: func(r *http.Request, via []*http.Request) error {
+		if len(via) > 5 {
+			return errors.New("too many redirects")
+		}
+		if r.URL.Scheme != "https" || !allowedDownloadHost(r.URL.Hostname()) {
+			return fmt.Errorf("refused a redirect to %s", r.URL.Host)
+		}
+		return nil
+	}}
+	resp, err := client.Do(req)
 	if err != nil {
 		return "", err
 	}

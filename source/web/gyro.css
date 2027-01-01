@@ -1,0 +1,21 @@
+/* Gyro aim dot (/gyro in OBS and the app's Gyro tab) */
+.gy-aim{display:block;overflow:visible;width:100%;height:100%}
+.gy-bg{fill:var(--gy-bg,rgba(43,45,51,.78));stroke:var(--gy-line,rgba(255,255,255,.22));stroke-width:3}
+.gy-cross,.gy-ring{fill:none;stroke:var(--gy-line,rgba(255,255,255,.22));stroke-width:2}
+.gy-trail{fill:none;stroke:var(--gy-acc,#e5484d);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.38}
+.gy-dot{fill:var(--gy-acc,#e5484d);stroke:rgba(255,255,255,.9);stroke-width:2.5;filter:var(--gy-glow,none)}
+.gy-none{font:600 13px "Segoe UI",Arial,sans-serif;color:#8b919d;text-align:center;margin-top:8px}
+/* Lean indicator (gyro.leanStyle): arrows beside the controller, or a small level whose ball
+   rolls to the side that dips. Positions are set by gyro.js from the skin's photo. */
+.gy-arrows{position:absolute;pointer-events:none;z-index:2}
+.gy-arrow{position:absolute;width:var(--gy-size,36px);height:var(--gy-size,36px);opacity:0;transition:opacity 80ms linear;
+  transform:translate(-50%,-50%) rotate(var(--gy-r,0deg)) scale(var(--gy-s,1))}
+.gy-arrow svg{display:block;width:100%;height:100%;overflow:visible}
+.gy-arrow path{fill:var(--gy-acc,#e5484d);stroke:rgba(0,0,0,.6);stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 0 5px var(--gy-acc,#e5484d))}
+.gy-up{--gy-r:0deg}.gy-down{--gy-r:180deg}.gy-left{--gy-r:-90deg}.gy-right{--gy-r:90deg}
+.gy-lv{position:absolute;transform:translate(-50%,-50%)}
+.gy-level{display:block;width:100%;height:100%;overflow:visible}
+.gy-lv-bg{fill:var(--gy-bg,rgba(43,45,51,.82));stroke:var(--gy-line,rgba(255,255,255,.3));stroke-width:3}
+.gy-lv-cross,.gy-lv-ring{fill:none;stroke:var(--gy-line,rgba(255,255,255,.3));stroke-width:2}
+.gy-lv-ball{fill:var(--gy-acc,#e5484d);stroke:rgba(255,255,255,.9);stroke-width:2.5;transition:cx 60ms linear,cy 60ms linear}
+.gy-lv.tilted .gy-lv-ball{filter:drop-shadow(0 0 5px var(--gy-acc,#e5484d))}

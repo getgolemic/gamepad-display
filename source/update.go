@@ -20,10 +20,10 @@ import (
 	"time"
 )
 
-const releasesPage = "https://github.com/Xenyph/gamepad-display/releases/latest"
+const releasesPage = "https://github.com/getgolemic/gamepad-display/releases/latest"
 
 // releasesAPI is a var only so tests can point it at a local server.
-var releasesAPI = "https://api.github.com/repos/Xenyph/gamepad-display/releases/latest"
+var releasesAPI = "https://api.github.com/repos/getgolemic/gamepad-display/releases/latest"
 
 type updateInfo struct {
 	State   string `json:"state"` // ask | off | checking | latest | available | error | downloading | installing
@@ -56,6 +56,10 @@ func updatePref(raw []byte) string {
 
 // initUpdates is called once at boot.
 func initUpdates(raw []byte) {
+	if storeBuild { // the Microsoft Store updates this version
+		setUpdate(updateInfo{Current: version, State: "store"})
+		return
+	}
 	upd.Lock()
 	upd.info = updateInfo{Current: version, State: "ask"}
 	upd.Unlock()
@@ -81,6 +85,9 @@ func setUpdate(i updateInfo) {
 
 // startUpdateCheck runs the check in the background. It only ever runs once per app start.
 func startUpdateCheck() bool {
+	if storeBuild {
+		return false
+	}
 	upd.Lock()
 	if upd.started {
 		upd.Unlock()
@@ -133,12 +140,12 @@ func checkGitHub() updateInfo {
 	}
 	out.Latest = latest
 	out.URL = releasesPage
-	if strings.HasPrefix(rel.URL, "https://github.com/Xenyph/gamepad-display/releases/") {
+	if isReleasePage(rel.URL) {
 		out.URL = rel.URL
 	}
 	for _, a := range rel.Assets {
 		d := strings.TrimPrefix(a.Digest, "sha256:")
-		if a.Name == installerName && strings.HasPrefix(a.URL, installerPrefix) && len(d) == 64 && strings.HasPrefix(a.Digest, "sha256:") {
+		if a.Name == installerName && isReleaseDownload(a.URL) && len(d) == 64 && strings.HasPrefix(a.Digest, "sha256:") {
 			out.Installer, out.Digest = a.URL, strings.ToLower(d)
 		}
 	}
@@ -188,7 +195,7 @@ func registerUpdateRoutes(mux *http.ServeMux, cfg *config) {
 			return
 		}
 		i := getUpdate()
-		if !installed || i.State != "available" || i.Installer == "" {
+		if storeBuild || !installed || i.State != "available" || i.Installer == "" {
 			http.Error(w, "no update to install", 400)
 			return
 		}

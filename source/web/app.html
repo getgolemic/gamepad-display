@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gamepad Display</title>
 <link rel="icon" href="/icon.ico?v=logo3" sizes="any">
 <link rel="icon" type="image/png" sizes="256x256" href="/img/logo-256.png?v=logo3">
 <link rel="stylesheet" href="/history.css">
+<link rel="stylesheet" href="/gyro.css">
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
@@ -16,29 +18,30 @@
     <span>Gamepad Display</span>
   </div>
   <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="overlay">Overlay</button>
-    <button class="tab" data-tab="skins">Skins</button>
-    <button class="tab" data-tab="buttons">Buttons</button>
-    <button class="tab" data-tab="history">Input history</button>
+    <button data-i18n="overlay" class="tab active" data-tab="overlay">Overlay</button>
+    <button data-i18n="skins" class="tab" data-tab="skins">Skins</button>
+    <button data-i18n="buttons" class="tab" data-tab="buttons">Buttons</button>
+    <button data-i18n="input_history" class="tab" data-tab="history">Input history</button>
+    <button data-i18n="gyro" class="tab" data-tab="gyro">Gyro</button>
   </nav>
   <div class="top-right">
     <div class="dev-wrap">
-      <button class="status" id="status" title="Choose which controller to show" aria-haspopup="true" aria-expanded="false"><i></i><span>No controller</span><svg class="caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button data-i18n-title="choose_which_controller_to_show" class="status" id="status" title="Choose which controller to show" aria-haspopup="true" aria-expanded="false"><i></i><span data-i18n="no_controller">No controller</span><svg class="caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="pop dev-pop" id="devPop" hidden>
-        <div class="pop-title">Controller to show</div>
-        <div class="seg devs" id="deviceList"><button data-d="" class="on">Auto</button></div>
-        <p class="sub dev-note">Auto shows the first controller it finds. A picked controller comes back automatically when it reconnects.</p>
+        <div data-i18n="controller_to_show" class="pop-title">Controller to show</div>
+        <div class="seg devs" id="deviceList"><button data-i18n="auto" data-d="" class="on">Auto</button></div>
+        <p data-i18n="auto_shows_the_first_controller" class="sub dev-note">Auto shows the first controller it finds. A picked controller comes back automatically when it reconnects.</p>
       </div>
     </div>
-    <button class="btn" id="copyUrl" title="Copy the overlay link for an OBS Browser Source">
+    <button data-i18n-title="copy_the_overlay_link_for" class="btn" id="copyUrl" title="Copy the overlay link for an OBS Browser Source">
       <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-      <span>Copy OBS link</span>
+      <span data-i18n="copy_obs_link">Copy OBS link</span>
     </button>
-    <button class="btn" id="settingsBtn" data-tab="settings" title="Settings, themes and accent color">
+    <button data-i18n-title="settings_themes_and_accent_color" class="btn" id="settingsBtn" data-tab="settings" title="Settings, themes and accent color">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
-      <span>Settings</span><span class="dot"></span>
+      <span data-i18n="settings">Settings</span><span class="dot"></span>
     </button>
-    <button class="icon-btn" id="quitBtn" title="Quit Gamepad Display (stops the OBS overlay)">
+    <button data-i18n-title="quit_gamepad_display_stops_the" class="icon-btn" id="quitBtn" title="Quit Gamepad Display (stops the OBS overlay)">
       <svg viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
     </button>
   </div>
@@ -46,11 +49,11 @@
 
 <aside class="side">
   <div class="side-head">
-    <div class="side-title">Controllers</div>
-    <input type="search" id="search" placeholder="Search" spellcheck="false">
+    <div data-i18n="controllers" class="side-title">Controllers</div>
+    <input data-i18n-placeholder="search" type="search" id="search" placeholder="Search" spellcheck="false">
   </div>
   <div class="list" id="list"></div>
-  <div class="side-foot ver-foot"><button class="ver-btn" id="whatsNewBtn" title="See what changed in each version"><span id="verSide">v0.1</span><span class="ver-sep">·</span>What's new<span class="ver-dot" id="verDot" hidden></span></button></div>
+  <div class="side-foot ver-foot"><button data-i18n-title="see_what_changed_in_each" class="ver-btn" id="whatsNewBtn" title="See what changed in each version"><span id="verSide">v0.1</span><span class="ver-sep">·</span><span data-i18n="what_s_new">What's new</span><span class="ver-dot" id="verDot" hidden></span></button></div>
 </aside>
 
 <main class="main">
@@ -59,25 +62,25 @@
     <div class="stage-wrap">
       <div class="stage-head">
         <div>
-          <div class="h1" id="ctrlName">Controller</div>
+          <div data-i18n="controller" class="h1" id="ctrlName">Controller</div>
           <div class="sub" id="ctrlNote"></div>
         </div>
-        <div class="seg" id="bgSeg" title="Preview background">
-          <button data-bg="checker" class="on">Transparent</button>
-          <button data-bg="dark">Dark</button>
-          <button data-bg="light">Light</button>
+        <div data-i18n-title="preview_background" class="seg" id="bgSeg" title="Preview background">
+          <button data-i18n="transparent" data-bg="checker" class="on">Transparent</button>
+          <button data-i18n="dark" data-bg="dark">Dark</button>
+          <button data-i18n="light" data-bg="light">Light</button>
         </div>
       </div>
       <div class="stage checker" id="stage"><div id="preview" class="preview"></div></div>
-      <div class="hint">This is exactly what OBS shows. The background stays transparent in OBS.</div>
+      <div data-i18n="this_is_exactly_what_obs" class="hint">This is exactly what OBS shows. The background stays transparent in OBS.</div>
     </div>
   </section>
 
   <!-- SKINS -->
   <section class="view" data-view="skins">
     <div class="page wide">
-      <div class="h1" id="skinsTitle">Skins</div>
-      <p class="sub wide">Pick the version of this controller you use. Every skin for a controller shares the same button setup.</p>
+      <div data-i18n="skins" class="h1" id="skinsTitle">Skins</div>
+      <p data-i18n="pick_the_version_of_this" class="sub wide">Pick the version of this controller you use. Every skin for a controller shares the same button setup.</p>
       <div class="skin-grid" id="skinGrid"></div>
     </div>
   </section>
@@ -85,10 +88,10 @@
   <!-- BUTTONS -->
   <section class="view" data-view="buttons">
     <div class="page">
-      <div class="h1">Extra buttons</div>
-      <p class="sub wide">Paddles and extra buttons usually repeat a standard button you choose in the controller's own software. Tell the app which one, or press <b>Detect</b> and then the extra button.</p>
+      <div data-i18n="extra_buttons" class="h1">Extra buttons</div>
+      <p data-i18n-html="paddles_and_extra_buttons_usually" class="sub wide">Paddles and extra buttons usually repeat a standard button you choose in the controller's own software. Tell the app which one, or press <b>Detect</b> and then the extra button.</p>
       <div class="extras" id="extras"></div>
-      <div class="h2">Input test</div>
+      <div data-i18n="input_test" class="h2">Input test</div>
       <div class="chips" id="chips"></div>
       <div class="axes" id="axes"></div>
     </div>
@@ -97,38 +100,87 @@
   <!-- INPUT HISTORY -->
   <section class="view" data-view="history">
     <div class="page wide">
-      <div class="h1">Input history</div>
-      <p class="sub wide">A fighting-game style move list of what you press, as its own OBS source. Pick how it looks on the left; the preview shows exactly what OBS will show.</p>
+      <div data-i18n="input_history" class="h1">Input history</div>
+      <p data-i18n="a_fighting_game_style_move" class="sub wide">A fighting-game style move list of what you press, as its own OBS source. Pick how it looks on the left; the preview shows exactly what OBS will show.</p>
       <div class="hs-layout">
           <div class="card hs-card" id="hsCard">
-            <div class="h2">Add to OBS</div>
-            <p class="sub mb">Add a <b>Browser</b> source with this link (any size, the background is transparent).</p>
-            <div class="row hs-link"><code id="hsUrl">http://127.0.0.1:7531/history</code><button class="btn sm" id="hsCopy">Copy</button></div>
-            <div class="h2 mt">Look</div>
-            <div class="field"><label>Style</label></div>
+            <div data-i18n="add_to_obs" class="h2">Add to OBS</div>
+            <p data-i18n-html="add_a_browser_source_with" class="sub mb">Add a <b>Browser</b> source with this link (any size, the background is transparent).</p>
+            <div class="row hs-link"><code id="hsUrl">http://127.0.0.1:7531/history</code><button data-i18n="copy" class="btn sm" id="hsCopy">Copy</button></div>
+            <div data-i18n="look" class="h2 mt">Look</div>
+            <div class="field"><label data-i18n="style">Style</label></div>
             <select id="hsStyle"></select>
-            <div class="field mt"><label>Accent color</label></div>
-            <p class="sub hs-acc-note" id="hsAccNote" hidden>This style uses its own colors.</p>
+            <div class="field mt"><label data-i18n="accent_color">Accent color</label></div>
+            <p data-i18n="this_style_uses_its_own" class="sub hs-acc-note" id="hsAccNote" hidden>This style uses its own colors.</p>
             <div class="row hs-acc" id="hsAccRow">
-              <div class="seg" id="hsAccentSeg"><button data-hv="style">Style's own</button><button data-hv="app">Same as app</button><button data-hv="custom">Custom</button></div>
+              <div class="seg" id="hsAccentSeg"><button data-i18n="style_s_own" data-hv="style">Style's own</button><button data-i18n="same_as_app" data-hv="app">Same as app</button><button data-i18n="custom" data-hv="custom">Custom</button></div>
               <input type="color" id="hsAccentColor" hidden>
             </div>
-            <div class="field mt"><label>Button names</label></div>
-            <div class="seg" id="hsLabelSeg"><button data-hv="auto">Same as overlay</button><button data-hv="xbox">Xbox</button><button data-hv="ps">PlayStation</button><button data-hv="switch">Switch</button></div>
-            <div class="field mt"><label>Newest entry</label></div>
-            <div class="seg" id="hsDirSeg"><button data-hv="top">↓ Top</button><button data-hv="bottom">↑ Bottom</button><button data-hv="left">→ Left</button><button data-hv="right">← Right</button></div>
-            <div class="field mt"><label>Held time</label></div>
-            <div class="seg" id="hsTimeSeg"><button data-hv="ms">Milliseconds</button><button data-hv="frames">Frames</button><button data-hv="sec">Seconds</button><button data-hv="off">Off</button></div>
-            <div class="field mt"><label>Entries shown <b id="hsCountVal"></b></label><input type="range" min="4" max="20" step="1" id="hsCount"></div>
-            <div class="field mt"><label>Size <b id="hsSizeVal"></b></label><input type="range" min="50" max="200" step="5" id="hsSize"></div>
+            <div class="field mt"><label data-i18n="button_names">Button names</label></div>
+            <div class="seg" id="hsLabelSeg"><button data-i18n="same_as_overlay" data-hv="auto">Same as overlay</button><button data-i18n="xbox" data-hv="xbox">Xbox</button><button data-i18n="playstation" data-hv="ps">PlayStation</button><button data-i18n="switch" data-hv="switch">Switch</button></div>
+            <div class="field mt"><label data-i18n="newest_entry">Newest entry</label></div>
+            <div class="seg" id="hsDirSeg"><button data-i18n="top" data-hv="top">↓ Top</button><button data-i18n="bottom" data-hv="bottom">↑ Bottom</button><button data-i18n="left" data-hv="left">→ Left</button><button data-i18n="right" data-hv="right">← Right</button></div>
+            <div class="field mt"><label data-i18n="held_time">Held time</label></div>
+            <div class="seg" id="hsTimeSeg"><button data-i18n="milliseconds" data-hv="ms">Milliseconds</button><button data-i18n="frames" data-hv="frames">Frames</button><button data-i18n="seconds" data-hv="sec">Seconds</button><button data-i18n="off" data-hv="off">Off</button></div>
+            <div class="field mt"><label><span data-i18n="entries_shown">Entries shown</span> <b id="hsCountVal"></b></label><input type="range" min="4" max="20" step="1" id="hsCount"></div>
+            <div class="field mt"><label><span data-i18n="size">Size</span> <b id="hsSizeVal"></b></label><input type="range" min="50" max="200" step="5" id="hsSize"></div>
             <div class="toggles mt">
-              <label class="switch"><input type="checkbox" id="hsDirs"><span></span>Show stick / D-pad directions</label>
-              <label class="switch"><input type="checkbox" id="hsFade"><span></span>Fade older entries</label>
+              <label class="switch"><input type="checkbox" id="hsDirs"><span></span><span data-i18n="show_stick_d_pad_directions">Show stick / D-pad directions</span></label>
+              <label class="switch"><input type="checkbox" id="hsFade"><span></span><span data-i18n="fade_older_entries">Fade older entries</span></label>
             </div>
           </div>
         <div class="hs-side">
           <div class="hs-prev" id="hsPreview"></div>
-          <div class="row hs-prev-foot"><span class="sub">Press buttons on your controller to try it. The checkerboard is see-through in OBS.</span><button class="btn sm ghost" id="hsDemo">Show sample moves</button></div>
+          <div class="row hs-prev-foot"><span data-i18n="press_buttons_on_your_controller" class="sub">Press buttons on your controller to try it. The checkerboard is see-through in OBS.</span><button data-i18n="show_sample_moves" class="btn sm ghost" id="hsDemo">Show sample moves</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GYRO -->
+  <section class="view" data-view="gyro">
+    <div class="page wide">
+      <div class="h1"><span data-i18n="gyro">Gyro</span> <span data-i18n="in_testing" class="gy-beta">in testing</span></div>
+      <p data-i18n-html="show_your_controller_s_motion" class="sub wide">Show your controller's motion on stream: the overlay tilts like the real controller, and an aim dot shows how you aim with gyro. For now this works with <b>DualSense Edge, DualSense and DualShock 4</b> (USB or Bluetooth) and <b>Nintendo Joy-Cons</b> (SDL3.dll next to the app); more controllers will follow.</p>
+      <p class="gy-status" id="gyStatus"></p>
+      <div class="hs-layout">
+        <div class="card" id="gyCard">
+          <div class="gy-sec">
+            <div data-i18n="tilt" class="h2">Tilt</div>
+            <label class="switch"><input type="checkbox" id="gyTilt"><span></span><span data-i18n="tilt_the_controller_overlay_like">Tilt the controller overlay like the real controller</span></label>
+            <div class="gy-sub" id="gyTiltOpts">
+              <div class="field"><label><span data-i18n="tilt_strength">Tilt strength</span> <b id="gyTiltVal"></b></label><input type="range" min="25" max="200" step="5" id="gyTiltStr"></div>
+            </div>
+            <label class="switch gy-gap"><input type="checkbox" id="gyArrows"><span></span><span data-i18n="show_arrows_for_the_way">Show which way it leans</span></label>
+            <div class="gy-sub" id="gyLeanOpts">
+              <div class="field"><label data-i18n="style">Style</label></div>
+              <div class="seg" id="gyLeanStyle"><button data-i18n="lean_arrows" data-gv="arrows">Arrows</button><button data-i18n="lean_level" data-gv="level">Level</button></div>
+              <div class="field"><label data-i18n="lean_color">Color</label></div>
+              <div class="gy-colors" id="gyLeanColor"><button class="sw gy-auto" data-gv="auto" data-i18n="auto">Auto</button><button class="sw" data-gv="red" data-i18n-title="c_red" title="Red" style="background:#ff4d4f"></button><button class="sw" data-gv="blue" data-i18n-title="c_blue" title="Blue" style="background:#3d9bff"></button><button class="sw" data-gv="green" data-i18n-title="c_green" title="Green" style="background:#35d07f"></button><button class="sw" data-gv="purple" data-i18n-title="c_purple" title="Purple" style="background:#a26bff"></button></div>
+            </div>
+            <p data-i18n="both_show_in_your_normal" class="sub gy-note">Both show in your normal controller overlay: no extra OBS source.</p>
+          </div>
+          <div class="gy-sec">
+            <div data-i18n="aim_dot" class="h2">Aim dot</div>
+            <label class="switch"><input type="checkbox" id="gyAim"><span></span><span data-i18n="show_the_aim_dot">Show the aim dot</span></label>
+            <div class="gy-sub" id="gyAimOpts">
+              <p data-i18n-html="it_s_its_own_obs" class="sub gy-note">It's its own OBS <b>Browser</b> source, so you can place and size it anywhere on your stream:</p>
+              <div class="row hs-link"><code id="gyUrl">http://127.0.0.1:7531/gyro-aimpoint</code><button data-i18n="copy" class="btn sm" id="gyCopy">Copy</button></div>
+              <div class="field"><label><span data-i18n="sensitivity">Sensitivity</span> <b id="gySensVal"></b></label><input type="range" min="25" max="300" step="5" id="gySens"></div>
+              <div class="field"><label data-i18n="back_to_the_centre">Back to the centre</label></div>
+              <div class="seg" id="gyReturnSeg"><button data-i18n="slow" data-gv="slow">Slow</button><button data-i18n="medium" data-gv="medium">Medium</button><button data-i18n="fast" data-gv="fast">Fast</button></div>
+              <label class="switch gy-gap"><input type="checkbox" id="gyTrail"><span></span><span data-i18n="show_a_short_trail">Show a short trail</span></label>
+            </div>
+          </div>
+          <div class="gy-sec">
+            <div data-i18n="recentre" class="h2">Recentre</div>
+            <p data-i18n="hold_the_controller_the_way" class="sub gy-note">Hold the controller the way you play, then click. The overlay and the aim dot in OBS recentre too.</p>
+            <button data-i18n="recentre" class="btn" id="gyZero">Recentre</button>
+          </div>
+        </div>
+        <div class="hs-side">
+          <div class="hs-prev gy-prev"><div class="gy-prev-pad" id="gyPad"></div><div class="gy-prev-aim" id="gyAimPrev"></div></div>
+          <div class="row hs-prev-foot"><span data-i18n="move_your_controller_to_try" class="sub">Move your controller to try it. The checkerboard is see-through in OBS.</span></div>
         </div>
       </div>
     </div>
@@ -137,70 +189,75 @@
   <!-- SETTINGS -->
   <section class="view" data-view="settings">
     <div class="page settings">
-      <div class="h1">Settings</div>
+      <div data-i18n="settings" class="h1">Settings</div>
       <div class="set-grid">
         <div class="set-col">
           <div class="card">
-            <div class="h2">Themes</div>
-            <div class="themes" id="themes"></div>
-            <div class="h3">Accent color</div>
-            <div class="swatches" id="swatches"></div>
-            <label class="custom-color"><span>Custom color</span><input type="color" id="accentCustom"></label>
+            <div class="h2" data-i18n="language">Language</div>
+            <select id="langSel" aria-label="Language" data-i18n-aria-label="language"></select>
+            <p class="sub mt" data-i18n="language_note">Changes the app's language. Controller and brand names stay as they are.</p>
           </div>
           <div class="card">
-            <div class="h2">Overlay look</div>
-            <p class="sub mb">Applies to every controller and skin.</p>
+            <div data-i18n="themes" class="h2">Themes</div>
+            <div class="themes" id="themes"></div>
+            <div data-i18n="accent_color" class="h3">Accent color</div>
+            <div class="swatches" id="swatches"></div>
+            <label class="custom-color"><span data-i18n="custom_color">Custom color</span><input type="color" id="accentCustom"></label>
+          </div>
+          <div class="card">
+            <div data-i18n="overlay_look" class="h2">Overlay look</div>
+            <p data-i18n="applies_to_every_controller_and" class="sub mb">Applies to every controller and skin.</p>
             <div class="toggles first">
-              <label class="switch"><input type="checkbox" data-o="skinColors"><span></span>Use the skin's own colors</label>
+              <label class="switch"><input type="checkbox" data-o="skinColors"><span></span><span data-i18n="use_the_skin_s_own">Use the skin's own colors</span></label>
             </div>
             <div class="field hlfield">
-              <label>Highlight color</label>
+              <label data-i18n="highlight_color">Highlight color</label>
               <div class="row">
-                <label class="check"><input type="checkbox" id="hlAccent"> Use accent</label>
+                <label class="check"><input type="checkbox" id="hlAccent"> <span data-i18n="use_accent">Use accent</span></label>
                 <input type="color" id="hlColor">
               </div>
             </div>
             <div class="toggles">
-              <label class="switch"><input type="checkbox" data-o="glow"><span></span>Glow on press</label>
-              <label class="switch"><input type="checkbox" data-o="showTriggers"><span></span>Show triggers</label>
+              <label class="switch"><input type="checkbox" data-o="glow"><span></span><span data-i18n="glow_on_press">Glow on press</span></label>
+              <label class="switch"><input type="checkbox" data-o="showTriggers"><span></span><span data-i18n="show_triggers">Show triggers</span></label>
             </div>
-            <button class="btn ghost" id="resetLook">Reset overlay look</button>
+            <button data-i18n="reset_overlay_look" class="btn ghost" id="resetLook">Reset overlay look</button>
           </div>
         </div>
         <div class="set-col">
           <div class="card">
-            <div class="h2">Controller</div>
-            <div class="field"><label>Stick deadzone <b id="dzVal"></b></label><input type="range" min="0" max="30" step="1" id="deadzone"></div>
+            <div data-i18n="controller" class="h2">Controller</div>
+            <div class="field"><label><span data-i18n="stick_deadzone">Stick deadzone</span> <b id="dzVal"></b></label><input type="range" min="0" max="30" step="1" id="deadzone"></div>
           </div>
           <div class="card">
-            <div class="h2">Add to OBS</div>
+            <div data-i18n="add_to_obs" class="h2">Add to OBS</div>
             <ol class="steps">
-              <li>In OBS, add a <b>Browser</b> source.</li>
-              <li>Paste this link as the URL:<br><code id="obsUrl">http://127.0.0.1:7531/overlay</code> <button class="btn sm" id="copyUrl2">Copy</button></li>
-              <li>Set the size to <b>800 × 640</b> (any size works).</li>
-              <li>Leave the custom CSS empty. The background is already transparent.</li>
+              <li data-i18n-html="in_obs_add_a_browser">In OBS, add a <b>Browser</b> source.</li>
+              <li><span data-i18n="paste_this_link_as_the">Paste this link as the URL:</span><br><code id="obsUrl">http://127.0.0.1:7531/overlay</code> <button data-i18n="copy" class="btn sm" id="copyUrl2">Copy</button></li>
+              <li data-i18n-html="set_the_size_to_800">Set the size to <b>800 × 640</b> (any size works).</li>
+              <li data-i18n="leave_the_custom_css_empty">Leave the custom CSS empty. The background is already transparent.</li>
             </ol>
-            <p class="sub">Changes show up in OBS right away. <span id="closeNote">Closing this window keeps the overlay running from the tray icon.</span></p>
+            <p class="sub"><span data-i18n="changes_show_up_in_obs">Changes show up in OBS right away.</span> <span data-i18n="closing_this_window_keeps_the" id="closeNote">Closing this window keeps the overlay running from the tray icon.</span></p>
           </div>
           <div class="card">
-            <div class="h2">App window</div>
+            <div data-i18n="app_window" class="h2">App window</div>
             <div class="toggles first">
-              <label class="switch"><input type="checkbox" id="closeQuits"><span></span>Quit the app when I close this window</label>
+              <label class="switch"><input type="checkbox" id="closeQuits"><span></span><span data-i18n="quit_the_app_when_i">Quit the app when I close this window</span></label>
             </div>
-            <p class="sub">Off: the app keeps running in the tray, so your OBS overlay stays live. On: the close button quits the app (the OBS overlay stops). You can always quit with the power button at the top right.</p>
+            <p data-i18n="off_the_app_keeps_running" class="sub">Off: the app keeps running in the tray, so your OBS overlay stays live. On: the close button quits the app (the OBS overlay stops). You can always quit with the power button at the top right.</p>
           </div>
           <div class="card">
-            <div class="h2">Skins</div>
-            <p class="sub mb">Each folder in <code>skins</code> next to the app is a skin. Skins stay on this PC.</p>
-            <div class="row wrap"><button class="btn" id="openSkins">Open skins folder</button><button class="btn ghost" id="reload">Reload skins</button><span class="sub" id="skinCount"></span></div>
+            <div data-i18n="skins" class="h2">Skins</div>
+            <p data-i18n-html="each_folder_in_skins_next" class="sub mb">Each folder in <code>skins</code> next to the app is a skin. Skins stay on this PC.</p>
+            <div class="row wrap"><button data-i18n="open_skins_folder" class="btn" id="openSkins">Open skins folder</button><button data-i18n="reload_skins" class="btn ghost" id="reload">Reload skins</button><span class="sub" id="skinCount"></span></div>
           </div>
           <div class="card" id="updCard">
-            <div class="h2">Updates</div>
+            <div data-i18n="updates" class="h2">Updates</div>
             <div class="toggles first">
-              <label class="switch"><input type="checkbox" id="updToggle"><span></span>Check for updates when the app starts</label>
+              <label class="switch"><input type="checkbox" id="updToggle"><span></span><span data-i18n="check_for_updates_when_the">Check for updates when the app starts</span></label>
             </div>
             <p class="sub upd-status" id="updStatus"></p>
-            <p class="sub upd-note">The app only asks GitHub for the latest version number, once at startup. It sends no personal data, settings or controller info. GitHub sees your IP address, like any website. An update is only downloaded when you click <b>Update now</b> (installed version). Changes apply the next time the app starts.</p>
+            <p data-i18n-html="the_app_only_asks_github" class="sub upd-note">The app only asks GitHub for the latest version number, once at startup. It sends no personal data, settings or controller info. GitHub sees your IP address, like any website. An update is only downloaded when you click <b>Update now</b> (installed version). Changes apply the next time the app starts.</p>
           </div>
         </div>
       </div>
@@ -208,8 +265,8 @@
         <div class="maker-head">
           <img class="maker-badge maker-avatar" src="/img/keystar.png" alt="Keystar">
           <div>
-            <div class="h2">Made by Keystar</div>
-            <p class="sub">Thanks for using Gamepad Display! Come share your feedback on my socials!</p>
+            <div data-i18n="made_by_keystar" class="h2">Made by Keystar</div>
+            <p data-i18n="thanks_for_using_gamepad_display" class="sub">Thanks for using Gamepad Display! Come share your feedback on my socials!</p>
           </div>
         </div>
         <div class="socials">
@@ -222,44 +279,54 @@
           <div class="soc soc-kofi"><svg viewBox="0 0 24 24" class="si"><path d="M11.351 2.715c-2.7 0-4.986.025-6.83.26C2.078 3.285 0 5.154 0 8.61c0 3.506.182 6.13 1.585 8.493 1.584 2.701 4.233 4.182 7.662 4.182h.83c4.209 0 6.494-2.234 7.637-4a9.5 9.5 0 0 0 1.091-2.338C21.792 14.688 24 12.22 24 9.208v-.415c0-3.247-2.13-5.507-5.792-5.87-1.558-.156-2.65-.208-6.857-.208m0 1.947c4.208 0 5.09.052 6.571.182 2.624.311 4.13 1.584 4.13 4v.39c0 2.156-1.792 3.844-3.87 3.844h-.935l-.156.649c-.208 1.013-.597 1.818-1.039 2.546-.909 1.428-2.545 3.064-5.922 3.064h-.805c-2.571 0-4.831-.883-6.078-3.195-1.09-2-1.298-4.155-1.298-7.506 0-2.181.857-3.402 3.012-3.714 1.533-.233 3.559-.26 6.39-.26m6.547 2.287c-.416 0-.65.234-.65.546v2.935c0 .311.234.545.65.545 1.324 0 2.051-.754 2.051-2s-.727-2.026-2.052-2.026m-10.39.182c-1.818 0-3.013 1.48-3.013 3.142 0 1.533.858 2.857 1.949 3.897.727.701 1.87 1.429 2.649 1.896a1.47 1.47 0 0 0 1.507 0c.78-.467 1.922-1.195 2.623-1.896 1.117-1.039 1.974-2.364 1.974-3.897 0-1.662-1.247-3.142-3.039-3.142-1.065 0-1.792.545-2.338 1.298-.493-.753-1.246-1.298-2.312-1.298"/></svg><span class="sn">Ko-fi</span><span class="sep">:</span><a href="https://ko-fi.com/keystar" data-social="kofi">ko-fi.com/keystar</a></div>
         </div>
       </div>
-      <div class="about">Gamepad Display <span id="ver"></span> · Runs locally on 127.0.0.1:7531</div>
+      <div class="about">Gamepad Display <span id="ver"></span> <span data-i18n="runs_locally_on_127_0">· Runs locally on 127.0.0.1:7531</span></div>
     </div>
   </section>
 </main>
 <div class="toast" id="toast"></div>
 <div class="modal-back" id="upModal" hidden>
   <div class="pop modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="upTitle">
-    <div class="modal-head"><div><div class="pop-title">Updates</div><div class="h2" id="upTitle">Check for new versions?</div></div></div>
+    <div class="modal-head"><div><div data-i18n="updates" class="pop-title">Updates</div><div data-i18n="check_for_new_versions" class="h2" id="upTitle">Check for new versions?</div></div></div>
     <div class="modal-body">
-      <p class="sub">Gamepad Display can check GitHub for a new version <b>once each time it starts</b>. If there is one, you'll see a small notice. Nothing is downloaded or installed on its own: if you installed the app with the installer, you can update it with one click; the portable version shows a download link.</p>
+      <p data-i18n-html="gamepad_display_can_check_github" class="sub">Gamepad Display can check GitHub for a new version <b>once each time it starts</b>. If there is one, you'll see a small notice. Nothing is downloaded or installed on its own: if you installed the app with the installer, you can update it with one click; the portable version shows a download link.</p>
       <ul class="up-list">
-        <li>It only asks GitHub for the latest version number.</li>
-        <li>No personal data, settings or controller info is sent. GitHub sees your IP address, like any website.</li>
-        <li>It never checks while you're using the app.</li>
+        <li data-i18n="it_only_asks_github_for">It only asks GitHub for the latest version number.</li>
+        <li data-i18n="no_personal_data_settings_or">No personal data, settings or controller info is sent. GitHub sees your IP address, like any website.</li>
+        <li data-i18n="it_never_checks_while_you">It never checks while you're using the app.</li>
       </ul>
-      <p class="sub">You can change this anytime in Settings.</p>
+      <p data-i18n="you_can_change_this_anytime" class="sub">You can change this anytime in Settings.</p>
     </div>
-    <div class="modal-foot"><button class="btn ghost" id="upNo">No thanks</button><button class="btn primary" id="upYes">Check on startup</button></div>
+    <div class="modal-foot"><button data-i18n="no_thanks" class="btn ghost" id="upNo">No thanks</button><button data-i18n="check_on_startup" class="btn primary" id="upYes">Check on startup</button></div>
   </div>
 </div>
 <div class="upd-bar" id="updBar" hidden>
-  <span class="upd-dot"></span><span id="updText">A new version is out</span>
-  <button class="btn sm primary" id="updNow" hidden>Update now</button><button class="btn sm primary" id="updGet">Download</button><button class="btn sm ghost" id="updLater">Later</button><button class="btn sm ghost" id="updSkip">Skip this version</button>
+  <span class="upd-dot"></span><span data-i18n="a_new_version_is_out" id="updText">A new version is out</span>
+  <button data-i18n="update_now" class="btn sm primary" id="updNow" hidden>Update now</button><button data-i18n="download" class="btn sm primary" id="updGet">Download</button><button data-i18n="later" class="btn sm ghost" id="updLater">Later</button><button data-i18n="skip_this_version" class="btn sm ghost" id="updSkip">Skip this version</button>
 </div>
 <div class="modal-back" id="wnModal" hidden>
   <div class="pop modal" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
     <div class="modal-head">
-      <div><div class="pop-title" id="wnKicker">What's new</div><div class="h2" id="wnTitle">What's new</div></div>
-      <button class="icon-btn" id="wnClose" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div><div data-i18n="what_s_new" class="pop-title" id="wnKicker">What's new</div><div data-i18n="what_s_new" class="h2" id="wnTitle">What's new</div></div>
+      <button data-i18n-title="close" class="icon-btn" id="wnClose" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="modal-body" id="wnBody"></div>
-    <div class="modal-foot"><button class="btn ghost" id="wnAll">See all versions</button><button class="btn primary" id="wnOk">Got it</button></div>
+    <div class="modal-foot"><button data-i18n="see_all_versions" class="btn ghost" id="wnAll">See all versions</button><button data-i18n="got_it" class="btn primary" id="wnOk">Got it</button></div>
   </div>
 </div>
-<div class="credit"><img src="/img/keystar.png" alt="">Made by Keystar</div>
+<div class="credit"><img src="/img/keystar.png" alt=""><span data-i18n="made_by_keystar">Made by Keystar</span></div>
+<script src="/i18n.js"></script>
+<script src="/lang/en.js"></script>
+<script src="/lang/fr.js"></script>
+<script src="/lang/es.js"></script>
+<script src="/lang/de.js"></script>
+<script src="/lang/it.js"></script>
+<script src="/lang/ja.js"></script>
+<script src="/lang/zh.js"></script>
 <script src="/gamepad.js"></script>
 <script src="/history-core.js"></script>
 <script src="/history.js"></script>
+<script src="/gyro-core.js"></script>
+<script src="/gyro.js"></script>
 <script src="/changelog.js"></script>
 <script src="/app.js"></script>
 </body>

@@ -3,8 +3,8 @@
 // App info shown in the exe's Properties → Details (also helps antivirus reputation).
 // Keep the version in step with `version` in main.go (versioninfo_test.go checks it).
 1 VERSIONINFO
-FILEVERSION 1,2,0,0
-PRODUCTVERSION 1,2,0,0
+FILEVERSION 1,3,0,0
+PRODUCTVERSION 1,3,0,0
 FILEOS 0x40004
 FILETYPE 0x1
 BEGIN
@@ -14,12 +14,12 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "Keystar"
       VALUE "FileDescription", "Gamepad Display - controller overlay for OBS"
-      VALUE "FileVersion", "1.2.0.0"
+      VALUE "FileVersion", "1.3.0.0"
       VALUE "InternalName", "GamepadDisplay"
       VALUE "LegalCopyright", "Copyright (c) 2026 Keystar. MIT License."
       VALUE "OriginalFilename", "GamepadDisplay.exe"
       VALUE "ProductName", "Gamepad Display"
-      VALUE "ProductVersion", "1.2.0.0"
+      VALUE "ProductVersion", "1.3.0.0"
     END
   END
   BLOCK "VarFileInfo"

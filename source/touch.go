@@ -116,3 +116,46 @@ func parseSony(kind int, r []byte) (tp TouchPad, ok bool) {
 	tp.C = r[btn]&0x02 != 0
 	return tp, true
 }
+
+// ---------- Sony motion sensors (gyro + accelerometer) ----------
+// The same input reports carry them: 3 × int16 gyro then 3 × int16 accelerometer.
+// About 16 raw per °/s (±2000 °/s range) and 8192 raw per g; axes as SDL uses them.
+
+var (
+	sonyMotionMu  sync.Mutex
+	sonyMotionNow Motion
+)
+
+func setSonyMotion(m Motion) { sonyMotionMu.Lock(); sonyMotionNow = m; sonyMotionMu.Unlock() }
+func getSonyMotion() Motion {
+	sonyMotionMu.Lock()
+	defer sonyMotionMu.Unlock()
+	return sonyMotionNow
+}
+
+func parseSonyMotion(kind int, r []byte) (Motion, bool) {
+	if len(r) < 2 {
+		return Motion{}, false
+	}
+	at := 0
+	switch {
+	case kind == 5 && r[0] == 0x01 && len(r) >= 28:
+		at = 16
+	case kind == 5 && r[0] == 0x31 && len(r) >= 29:
+		at = 17
+	case kind == 4 && r[0] == 0x01 && len(r) >= 25:
+		at = 13
+	case kind == 4 && r[0] == 0x11 && len(r) >= 27:
+		at = 15
+	default:
+		return Motion{}, false
+	}
+	v := func(i int) float32 { return float32(int16(uint16(r[at+i*2]) | uint16(r[at+i*2+1])<<8)) }
+	const degToRad = 3.14159265358979 / 180
+	var g, a [3]float32
+	for i := 0; i < 3; i++ {
+		g[i] = v(i) / 16 * degToRad
+		a[i] = v(3+i) / 8192 * 9.80665
+	}
+	return motionFrom(g, a), true
+}
