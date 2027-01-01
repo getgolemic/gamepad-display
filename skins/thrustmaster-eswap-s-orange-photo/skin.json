@@ -1,0 +1,257 @@
+{
+ "id": "thrustmaster-eswap-s-orange-photo",
+ "name": "Thrustmaster eSwap S Orange (photo)",
+ "family": "thrustmaster-eswap-s",
+ "variant": "Orange",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 685
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#29292c",
+  "edge": "#111113",
+  "accent": "#4fc3dc",
+  "label": "#ececf0"
+ },
+ "highlight": {
+  "color": "#4fc3dc",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#4fc3dc",
+  "label": "#ececf0",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#29292c",
+   "edge": "#111113",
+   "fill": "#4fc3dc",
+   "label": "#ececf0",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "MAP",
+   "label": "Map"
+  },
+  {
+   "id": "PROF",
+   "label": "Profile"
+  },
+  {
+   "id": "M1",
+   "label": "M1",
+   "back": true
+  },
+  {
+   "id": "M2",
+   "label": "M2",
+   "back": true
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    622.7,
+    223.2
+   ],
+   "r": 23.5
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    568.2,
+    276.5
+   ],
+   "r": 23.5
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    676.0,
+    276.5
+   ],
+   "r": 23.5
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    622.1,
+    328.1
+   ],
+   "r": 23.5
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    274.9,
+    179.4
+   ],
+   "w": 21,
+   "h": 40,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    511.4,
+    181.2
+   ],
+   "w": 21,
+   "h": 40,
+   "label": "Menu"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    393.2,
+    179.7
+   ],
+   "r": 25,
+   "label": "Xbox"
+  },
+  {
+   "id": "Share",
+   "shape": "circle",
+   "at": [
+    393.2,
+    303.8
+   ],
+   "r": 14.5,
+   "label": "Share"
+  },
+  {
+   "id": "MAP",
+   "shape": "pill",
+   "at": [
+    345.1,
+    265.5
+   ],
+   "w": 33,
+   "h": 18,
+   "label": "Map",
+   "extra": true
+  },
+  {
+   "id": "PROF",
+   "shape": "pill",
+   "at": [
+    439.5,
+    265.5
+   ],
+   "w": 33,
+   "h": 18,
+   "label": "Profile",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    157.8,
+    268.4
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    509.4,
+    391.0
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 97,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 246,
+   "y": 319
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 246,
+   "y": 383
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 207,
+   "y": 358
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 271,
+   "y": 358
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 520,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    182,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    604,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Thrustmaster",
+ "model": "eSwap S"
+}

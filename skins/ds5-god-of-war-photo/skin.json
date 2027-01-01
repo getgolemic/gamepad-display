@@ -1,6 +1,6 @@
 {
  "id": "ds5-god-of-war-photo",
- "name": "Sony DualSense 5 God of War Ragnarok",
+ "name": "Sony DualSense God of War Ragnarok",
  "family": "sony-dualsense-5",
  "variant": "God of War Ragnarok",
  "type": "image",
@@ -232,5 +232,5 @@
   }
  ],
  "brand": "Sony",
- "model": "DualSense 5"
+ "model": "DualSense"
 }

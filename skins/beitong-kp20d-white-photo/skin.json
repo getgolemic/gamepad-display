@@ -1,0 +1,223 @@
+{
+ "id": "beitong-kp20d-white-photo",
+ "name": "Beitong KP20D",
+ "family": "beitong-kp20d",
+ "variant": "White",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 650
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#5b9bd5",
+  "label": "#2b2d33",
+  "body": "#c9cacc",
+  "edge": "#6c6d70"
+ },
+ "highlight": {
+  "color": "#5b9bd5",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#5b9bd5",
+  "label": "#2b2d33",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#c9cacc",
+   "edge": "#6c6d70",
+   "fill": "#5b9bd5",
+   "label": "#2b2d33",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "TURBO",
+   "label": "Turbo"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    592.5,
+    230.5
+   ],
+   "r": 26
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    538.5,
+    284.5
+   ],
+   "r": 26
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    646,
+    284.5
+   ],
+   "r": 26
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    592.5,
+    339.5
+   ],
+   "r": 26
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    296,
+    239.5
+   ],
+   "w": 44,
+   "h": 22,
+   "label": "Back"
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    482.5,
+    239.5
+   ],
+   "w": 44,
+   "h": 22,
+   "label": "Start"
+  },
+  {
+   "id": "Guide",
+   "shape": "pill",
+   "at": [
+    424,
+    293
+   ],
+   "w": 46,
+   "h": 20,
+   "label": "Home"
+  },
+  {
+   "id": "TURBO",
+   "shape": "pill",
+   "at": [
+    355,
+    293
+   ],
+   "w": 46,
+   "h": 20,
+   "label": "Turbo",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    184.5,
+    283.5
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    492,
+    407
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 99,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 260,
+   "y": 333
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 260,
+   "y": 415
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 213,
+   "y": 375
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 297,
+   "y": 375
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 490,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    194,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    586,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Beitong",
+ "model": "KP20D",
+ "default": true
+}

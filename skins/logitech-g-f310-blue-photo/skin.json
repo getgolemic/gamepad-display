@@ -1,0 +1,203 @@
+{
+ "id": "logitech-g-f310-blue-photo",
+ "name": "Logitech G F310 Blue (photo)",
+ "family": "logitech-g-f310",
+ "variant": "Blue",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 598
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#2b2b2f",
+  "edge": "#141416",
+  "accent": "#5fd8c8",
+  "label": "#ececf0"
+ },
+ "highlight": {
+  "color": "#5fd8c8",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#5fd8c8",
+  "label": "#ececf0",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#2b2b2f",
+   "edge": "#141416",
+   "fill": "#5fd8c8",
+   "label": "#ececf0",
+   "travel": 3
+  }
+ },
+ "extras": [],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    613.5,
+    249
+   ],
+   "r": 25
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    554.7,
+    306.7
+   ],
+   "r": 25
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    669.5,
+    307.5
+   ],
+   "r": 25
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    612.5,
+    364.7
+   ],
+   "r": 25
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    309.5,
+    248.5
+   ],
+   "w": 38,
+   "h": 26
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    469.5,
+    249
+   ],
+   "w": 38,
+   "h": 26
+  },
+  {
+   "id": "Guide",
+   "shape": "pill",
+   "at": [
+    388.5,
+    275.5
+   ],
+   "w": 86,
+   "h": 66
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    273.5,
+    433
+   ],
+   "r": 48,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    498.5,
+    433.5
+   ],
+   "r": 48,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 112,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 135,
+   "y": 234
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 135,
+   "y": 297
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 97,
+   "y": 276
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 157,
+   "y": 276
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 575,
+   "y": 115
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    158,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    623,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Logitech G",
+ "model": "F310",
+ "default": true
+}

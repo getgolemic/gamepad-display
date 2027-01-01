@@ -22,7 +22,16 @@ func readPads(dev string) (PadState, []Device) {
 		t = 1.1
 		b = 0x1000 | 0x200 | 0x8
 	}
+	var m Motion
+	if gyroOn.Load() { // a demo controller gently tilting and turning
+		th, ph := 0.4*math.Sin(0.8*t), 0.3*math.Sin(1.1*t)
+		g := [3]float32{float32(0.32 * math.Cos(0.8*t)), float32(0.6 * math.Cos(0.6*t)), float32(0.33 * math.Cos(1.1*t))}
+		const G = 9.81
+		a := [3]float32{float32(G * math.Sin(ph)), float32(G * math.Cos(ph) * math.Cos(th)), float32(-G * math.Cos(ph) * math.Sin(th))}
+		m = motionFrom(g, a)
+	}
 	return PadState{
+		M:         m,
 		Connected: true, Slot: 0, Buttons: uint32(b), Dev: "x0", Name: "Demo controller",
 		LT: uint8(127 + 127*math.Sin(t*1.3)), RT: uint8(127 + 127*math.Cos(t*0.9)),
 		LX: int16(30000 * math.Cos(t*2)), LY: int16(30000 * math.Sin(t*2)),

@@ -1,0 +1,267 @@
+{
+ "id": "beitong-pangu-white-photo",
+ "name": "Beitong PanGu",
+ "family": "beitong-pangu",
+ "variant": "White",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 652
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#8f84e0",
+  "label": "#2b2d33",
+  "body": "#c9cacc",
+  "edge": "#6c6d70"
+ },
+ "highlight": {
+  "color": "#8f84e0",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#8f84e0",
+  "label": "#2b2d33",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#c9cacc",
+   "edge": "#6c6d70",
+   "fill": "#8f84e0",
+   "label": "#2b2d33",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "M1",
+   "label": "M1 (left top)"
+  },
+  {
+   "id": "M2",
+   "label": "M2 (left side)"
+  },
+  {
+   "id": "M3",
+   "label": "M3 (right top)"
+  },
+  {
+   "id": "M4",
+   "label": "M4 (right side)"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    611,
+    222
+   ],
+   "r": 23.5
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    565,
+    264.5
+   ],
+   "r": 23.5
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    656,
+    264.5
+   ],
+   "r": 23.5
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    611,
+    309.5
+   ],
+   "r": 23.5
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    297.5,
+    199.5
+   ],
+   "w": 44,
+   "h": 20,
+   "label": "Back"
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    482.5,
+    199.5
+   ],
+   "w": 44,
+   "h": 20,
+   "label": "Start"
+  },
+  {
+   "id": "Guide",
+   "shape": "pill",
+   "at": [
+    390,
+    268
+   ],
+   "w": 56,
+   "h": 20,
+   "label": "Home"
+  },
+  {
+   "id": "M1",
+   "shape": "circle",
+   "at": [
+    275,
+    277
+   ],
+   "r": 15,
+   "label": "M1",
+   "extra": true
+  },
+  {
+   "id": "M2",
+   "shape": "circle",
+   "at": [
+    177.5,
+    372
+   ],
+   "r": 15,
+   "label": "M2",
+   "extra": true
+  },
+  {
+   "id": "M3",
+   "shape": "circle",
+   "at": [
+    502.5,
+    277
+   ],
+   "r": 15,
+   "label": "M3",
+   "extra": true
+  },
+  {
+   "id": "M4",
+   "shape": "circle",
+   "at": [
+    600,
+    372
+   ],
+   "r": 15,
+   "label": "M4",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    166.5,
+    262.5
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    492.5,
+    381
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 106,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 255,
+   "y": 308
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 255,
+   "y": 393
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 214,
+   "y": 348
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 301,
+   "y": 348
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 481,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    203,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    578,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Beitong",
+ "model": "PanGu",
+ "default": true
+}

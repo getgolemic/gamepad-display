@@ -43,6 +43,9 @@ func closeAppWindows() {
 // no tabs, no address bar). Edge ships with every Windows 10/11 install.
 func openAppWindow() {
 	profile := filepath.Join(os.Getenv("LOCALAPPDATA"), "GamepadDisplay", "window")
+	if storeBuild {
+		profile = filepath.Join(baseDir, "window") // inside the Store version's own data folder
+	}
 	_ = os.MkdirAll(profile, 0755)
 	var candidates []string
 	for _, env := range []string{"ProgramFiles(x86)", "ProgramFiles", "LOCALAPPDATA"} {
@@ -79,7 +82,9 @@ func openAppWindow() {
 			appWinMu.Lock()
 			appWinProcs = append(appWinProcs, cmd.Process)
 			appWinMu.Unlock()
-			go cmd.Wait()
+			exited := make(chan struct{})
+			go func() { cmd.Wait(); close(exited) }()
+			go tagAppWindow(cmd.Process.Pid, exited) // our own taskbar icon and button, not the browser's
 			return
 		}
 	}
@@ -247,11 +252,11 @@ func showMenu(hwnd uintptr) {
 		p, _ := syscall.UTF16PtrFromString(text)
 		pAppendMenuW.Call(menu, mfString, id, uintptr(unsafe.Pointer(p)))
 	}
-	add(cmdOpen, "Open Gamepad Display")
-	add(cmdOverlay, "Preview overlay in browser")
-	add(cmdFolder, "Open controllers folder")
+	add(cmdOpen, trayText(0))
+	add(cmdOverlay, trayText(1))
+	add(cmdFolder, trayText(2))
 	pAppendMenuW.Call(menu, mfSeparator, 0, 0)
-	add(cmdQuit, "Quit")
+	add(cmdQuit, trayText(3))
 	var pt point
 	pGetCursorPos.Call(uintptr(unsafe.Pointer(&pt)))
 	pSetForegroundWindow.Call(hwnd)

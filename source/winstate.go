@@ -34,7 +34,7 @@ func loadWinState() (winState, bool) {
 	winMu.Lock()
 	defer winMu.Unlock()
 	var s winState
-	b, err := os.ReadFile(winStatePath())
+	b, err := readCapped(winStatePath(), 64<<10)
 	if err != nil || json.Unmarshal(b, &s) != nil || s.W < 400 || s.H < 300 {
 		return winState{}, false
 	}

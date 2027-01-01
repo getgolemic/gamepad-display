@@ -16,14 +16,14 @@ func TestCheckFindsInstaller(t *testing.T) {
 	newer := strings.ReplaceAll(string(body), "v1.0", "v99.0")
 	// add the installer asset the 1.2+ workflow attaches
 	newer = strings.Replace(newer, `"assets": [`, `"assets": [
-  {"name":"GamepadDisplay-Setup.exe","browser_download_url":"https://github.com/Xenyph/gamepad-display/releases/download/v99.0/GamepadDisplay-Setup.exe","digest":"sha256:`+strings.Repeat("ab", 32)+`"},`, 1)
+  {"name":"GamepadDisplay-Setup.exe","browser_download_url":"https://github.com/getgolemic/gamepad-display/releases/download/v99.0/GamepadDisplay-Setup.exe","digest":"sha256:`+strings.Repeat("ab", 32)+`"},`, 1)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte(newer)) }))
 	defer srv.Close()
 	old := releasesAPI
 	releasesAPI = srv.URL
 	defer func() { releasesAPI = old }()
 	got := checkGitHub()
-	if got.State != "available" || got.Installer != "https://github.com/Xenyph/gamepad-display/releases/download/v99.0/GamepadDisplay-Setup.exe" || got.Digest != strings.Repeat("ab", 32) {
+	if got.State != "available" || got.Installer != "https://github.com/getgolemic/gamepad-display/releases/download/v99.0/GamepadDisplay-Setup.exe" || got.Digest != strings.Repeat("ab", 32) {
 		t.Fatalf("got %+v", got)
 	}
 	// 1.0 / 1.1 releases have no installer: nothing to install from the app
@@ -39,7 +39,7 @@ func TestCheckFindsInstaller(t *testing.T) {
 }
 
 func TestCheckIgnoresForeignInstallerURL(t *testing.T) {
-	body := `{"tag_name":"v99.0","html_url":"https://github.com/Xenyph/gamepad-display/releases/tag/v99.0","assets":[
+	body := `{"tag_name":"v99.0","html_url":"https://github.com/getgolemic/gamepad-display/releases/tag/v99.0","assets":[
 	 {"name":"GamepadDisplay-Setup.exe","browser_download_url":"https://evil.example/GamepadDisplay-Setup.exe","digest":"sha256:` + strings.Repeat("ab", 32) + `"}]}`
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte(body)) }))
 	defer srv.Close()
@@ -56,9 +56,9 @@ func TestDownloadVerified(t *testing.T) {
 	sum := sha256.Sum256(payload)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write(payload) }))
 	defer srv.Close()
-	old := installerPrefix
-	installerPrefix = srv.URL + "/"
-	defer func() { installerPrefix = old }()
+	old := installerPrefixes
+	installerPrefixes = []string{srv.URL + "/"}
+	defer func() { installerPrefixes = old }()
 	dir := t.TempDir()
 
 	p, err := downloadVerified(srv.URL+"/x/GamepadDisplay-Setup.exe", hex.EncodeToString(sum[:]), dir)
@@ -81,5 +81,33 @@ func TestDownloadVerified(t *testing.T) {
 	}
 	if _, err := downloadVerified(srv.URL+"/z/GamepadDisplay-Setup.exe", "", dir); err == nil {
 		t.Fatal("missing fingerprint must be refused")
+	}
+}
+
+func TestReleaseOwners(t *testing.T) {
+	for url, ok := range map[string]bool{
+		"https://github.com/getgolemic/gamepad-display/releases/download/v1.3/GamepadDisplay-Setup.exe": true,
+		"https://github.com/Xenyph/gamepad-display/releases/download/v1.3/GamepadDisplay-Setup.exe":     true, // old home, redirects
+		"https://github.com/someone/gamepad-display/releases/download/v1.3/GamepadDisplay-Setup.exe":    false,
+		"http://github.com/getgolemic/gamepad-display/releases/download/v1.3/GamepadDisplay-Setup.exe":  false,
+		"https://github.com/getgolemic/gamepad-display.evil.com/releases/download/x":                    false,
+	} {
+		if got := isReleaseDownload(url); got != ok {
+			t.Errorf("isReleaseDownload(%s) = %v, want %v", url, got, ok)
+		}
+	}
+	if !isReleasePage("https://github.com/getgolemic/gamepad-display/releases/tag/v1.3") || !isReleasePage("https://github.com/Xenyph/gamepad-display/releases/tag/v1.3") || isReleasePage("https://evil.example/releases/tag/v1.3") {
+		t.Error("release page owners wrong")
+	}
+}
+
+func TestDownloadRedirectHosts(t *testing.T) {
+	for host, ok := range map[string]bool{
+		"github.com": true, "objects.githubusercontent.com": true, "release-assets.githubusercontent.com": true,
+		"evil.com": false, "githubusercontent.com.evil.com": false, "notgithub.com": false,
+	} {
+		if got := allowedDownloadHost(host); got != ok {
+			t.Errorf("allowedDownloadHost(%s) = %v, want %v", host, got, ok)
+		}
 	}
 }

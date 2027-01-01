@@ -7,15 +7,15 @@
 **A light controller overlay for OBS that you can make your own.**
 For pro players and content creators. One small Windows app with a transparent background.
 
-[![Latest release](https://img.shields.io/github/v/release/Xenyph/gamepad-display?label=download&color=58C8FF)](https://github.com/Xenyph/gamepad-display/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Xenyph/gamepad-display/total?color=58C8FF)](https://github.com/Xenyph/gamepad-display/releases)
+[![Latest release](https://img.shields.io/github/v/release/getgolemic/gamepad-display?label=download&color=58C8FF)](https://github.com/getgolemic/gamepad-display/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/getgolemic/gamepad-display/total?color=58C8FF)](https://github.com/getgolemic/gamepad-display/releases)
 ![Windows](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6)
 [![License: MIT + No AI](https://img.shields.io/badge/license-MIT%20%2B%20No%20AI-orange)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support%20me-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/keystar)
 
-### [⬇ Download the latest version](https://github.com/Xenyph/gamepad-display/releases/latest)
+### [⬇ Download the latest version](https://github.com/getgolemic/gamepad-display/releases/latest)
 
-<sub>Only download Gamepad Display from this GitHub page. Copies from other sites aren't mine.</sub>
+<sub>Only download Gamepad Display from this GitHub page or [my itch.io page](https://xenyph.itch.io/gamepad-display). Copies from other sites aren't mine.</sub>
 
 <img src="docs/images/hero.gif" alt="Gamepad Display overlay reacting to controller input" width="720">
 
@@ -31,6 +31,8 @@ I couldn't find an input overlay that looked good with the controller I actually
 - Change the skin, colors, glow and triggers with a live preview. No CSS or config files to edit
 - Touchpads and trackpads show your fingers on DualShock 4, DualSense and the Steam Controller
 - **New in 1.2: Nintendo Switch support** for Joy-Cons and the Pro Controller, and a picker at the top to choose which controller to show when you have more than one connected
+- **New in 1.3: Gyro** *(in testing)*. The overlay tilts like your real controller, and an aim dot shows your gyro aiming as its own OBS source (DualSense Edge, DualSense, DualShock 4 and Joy-Cons for now)
+- **New in 1.3: 7 languages**. English, French, Spanish, German, Italian, Japanese and Simplified Chinese
 - **Input history** *(in testing)*. A fighting-game style move list of what you press, as its own OBS source, with its own styles, Xbox, PlayStation or Switch buttons and timing in ms, frames or seconds
 - Nothing to install in OBS. You just paste a link in a Browser source
 - A small app that runs on your PC: install it, or use the portable version. No account, no tracking (the only thing that goes online is an optional update check)
@@ -51,7 +53,11 @@ I couldn't find an input overlay that looked good with the controller I actually
 | **ZD Gaming** | Ultimate Legend, Super Legend, O+ Excellence, Equation Ultra |
 | **Flydigi** | Vader 4 Pro, Vader 5 Pro |
 | **LeadJoy** | Xeno Pro, Saber Pro |
+| **Logitech G** | F310 |
+| **Thrustmaster** | eSwap S |
 | **ASUS** | ROG Raikiri II Pro, ROG Raikiri II (Xbox) |
+| **Beitong** | KP70, KP20E, KP20D, KP40D, PanGu |
+| **Machenike** | F1 |
 | **Razer** | Wolverine V4 Pro, Wolverine V3 Pro, Raiju V3 Pro |
 | **8BitDo** | Ultimate 2 Wireless, Ultimate 3, Ultimate 3C Plus, Ultimate 3E |
 | **SteelSeries** | Aeon Pro |
@@ -64,11 +70,11 @@ I couldn't find an input overlay that looked good with the controller I actually
 
 <sub>*Switch 2 controllers have a skin, but Windows can't read them over Bluetooth yet. That comes once SDL3 supports them.</sub>
 
-**107 skins included** (color variants, special editions). Missing your controller? [Request it here](https://github.com/Xenyph/gamepad-display/issues/new?labels=controller-request&title=Controller+request:+).
+**115 skins included** (color variants, special editions). Missing your controller? [Request it here](https://github.com/getgolemic/gamepad-display/issues/new?labels=controller-request&title=Controller+request:+).
 
 ## Quick start
 
-1. Go to the [latest release](https://github.com/Xenyph/gamepad-display/releases/latest) and pick one:
+1. Go to the [latest release](https://github.com/getgolemic/gamepad-display/releases/latest) and pick one:
    - **Installer** (`GamepadDisplay-Setup.exe`, recommended): choose where to install it, get a Start menu entry (and a desktop shortcut if you want), and update later with one click from the app.
    - **Portable** (`GamepadDisplay-Portable.zip`): unzip it anywhere (even a USB stick) and open **GamepadDisplay.exe**. Nothing gets installed; updates are a manual download.
 2. Pick your controller on the left, then its color in the **Skins** tab.
@@ -94,7 +100,18 @@ Open the **Input history** tab to set up a move list of what you press, like the
 - Held time in milliseconds, frames or seconds, or hidden
 - Number of entries, size, stick/D-pad directions on or off, fading of older entries
 
-This feature is still in testing and needs more work. If something looks off with your controller, tell me in the [Issues](https://github.com/Xenyph/gamepad-display/issues) or on Discord.
+This feature is still in testing and needs more work. If something looks off with your controller, tell me in the [Issues](https://github.com/getgolemic/gamepad-display/issues) or on Discord.
+
+### Gyro *(in testing)*
+
+Open the **Gyro** tab to show your controller's motion on stream:
+
+- **Tilt:** the controller overlay tilts like the real one, with a strength slider.
+- **Lean indicator:** shows which way the controller leans, as arrows beside it or a small round level, in the color you like. Use it on its own or with the tilt.
+- **Aim dot:** a round pad with a dot that follows your gyro aiming (sensitivity, how fast it comes back to the centre, optional trail). It's its own OBS source, so you can place and size it anywhere: add a **Browser** source with `http://127.0.0.1:7531/gyro-aimpoint`.
+- **Recentre:** hold the controller the way you play and click it; OBS follows.
+
+For now this works with **DualSense Edge, DualSense and DualShock 4** (USB or Bluetooth) and **Nintendo Joy-Cons** (needs `SDL3.dll` next to the app). Other controllers with gyro (Switch Pro, Steam Controller) will follow. Xbox controllers and most Xbox-style pads have no gyro Windows can read. The app only reads the gyro while one of these is turned on.
 
 If you want to make your own skins or themes, check the [customization guide](docs/customization.md).
 
@@ -105,10 +122,13 @@ If you want to make your own skins or themes, check the [customization guide](do
 - [ ] Switch 2 controllers (Joy-Con 2, Pro Controller 2), once SDL3 can read them over Bluetooth
 - [ ] A single Joy-Con held sideways
 - [x] Input history (in testing since 1.1: polishing it with your feedback, more styles later)
+- [x] Gyro: tilt + aim dot (in testing since 1.3: DualSense Edge, DualSense, DualShock 4, Joy-Cons)
+- [x] More languages (since 1.3: French, Spanish, German, Italian, Japanese, Simplified Chinese)
+- [ ] Gyro for the Switch Pro and Steam Controller
 - [ ] More app themes
 - [ ] Better Steam Controller support
 
-Got an idea? Drop it in the [Issues](https://github.com/Xenyph/gamepad-display/issues).
+Got an idea? Drop it in the [Issues](https://github.com/getgolemic/gamepad-display/issues).
 
 ## How it works
 
@@ -186,7 +206,7 @@ Hey, I'm **Keystar**! Content creator, tech nerd, and I've been playing FPS game
 [![Instagram](https://img.shields.io/badge/Instagram-keystar__twitch-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/keystar_twitch)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-keystar-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/keystar)
 
-Found a bug or want your controller added? [Open an issue](https://github.com/Xenyph/gamepad-display/issues/new/choose). And if the app helps your stream or your videos, a ⭐ on the repo really helps! If you want to support it more, you can [buy me a coffee on Ko-fi](https://ko-fi.com/keystar). It's never required, the app stays free.
+Found a bug or want your controller added? [Open an issue](https://github.com/getgolemic/gamepad-display/issues/new/choose). And if the app helps your stream or your videos, a ⭐ on the repo really helps! If you want to support it more, you can [buy me a coffee on Ko-fi](https://ko-fi.com/keystar). It's never required, the app stays free.
 
 ## Privacy
 
@@ -194,11 +214,13 @@ Everything runs on your PC. The app doesn't collect or send any personal data, a
 
 The only time it goes online is the update check, and only if you say yes when the app asks on first start. It just asks GitHub for the latest version number when the app opens, and tells you if there's a new one. Nothing about you, your settings or your controller is sent, and nothing gets downloaded on its own: the installed version only downloads the update from this GitHub page when you click **Update now** (and checks it against GitHub's fingerprint before installing it); the portable version shows a download link. GitHub sees your IP address like any website would. You can turn it off anytime in **Settings → Updates**.
 
+Websites open in your browser can't talk to the app to change your settings, quit it or start an update. See [SECURITY.md](SECURITY.md) for how the app protects you and how to report a security problem privately.
+
 ## Disclaimer
 
-Gamepad Display is an independent fan project. It isn't affiliated with or endorsed by ASUS, Scuf Gaming, Corsair, Sony Interactive Entertainment, Microsoft, Valve, Nintendo, Turtle Beach, PowerA, Void Gaming, GameSir, ZD Gaming, Flydigi, LeadJoy, Razer, 8BitDo, SteelSeries or any other company mentioned. Product names and trademarks belong to their owners and are only used to say which controllers the app works with.
+Gamepad Display is an independent fan project. It isn't affiliated with or endorsed by ASUS, Beitong, Scuf Gaming, Corsair, Sony Interactive Entertainment, Microsoft, Valve, Nintendo, Turtle Beach, PowerA, Void Gaming, GameSir, ZD Gaming, Flydigi, LeadJoy, Logitech, Machenike, Thrustmaster, Razer, 8BitDo, SteelSeries or any other company mentioned. Product names and trademarks belong to their owners and are only used to say which controllers the app works with.
 
-The controller images in the `skins/` folder show products from their brands and belong to their owners. They're only here so you can show which controller you use. If you own the rights to one of them and want it removed, [open an issue](https://github.com/Xenyph/gamepad-display/issues) and I'll take it down.
+The controller images in the `skins/` folder show products from their brands and belong to their owners. They're only here so you can show which controller you use. If you own the rights to one of them and want it removed, [open an issue](https://github.com/getgolemic/gamepad-display/issues) and I'll take it down.
 
 ## License
 
