@@ -15,6 +15,8 @@ For pro players and content creators. One small Windows app with a transparent b
 
 ### [⬇ Download the latest version](https://github.com/getgolemic/gamepad-display/releases/latest)
 
+**[Website: try the skins live in your browser](https://getgolemic.github.io/gamepad-display/)**
+
 <sub>Only download Gamepad Display from this GitHub page or [my itch.io page](https://xenyph.itch.io/gamepad-display). Copies from other sites aren't mine.</sub>
 
 <img src="docs/images/hero.gif" alt="Gamepad Display overlay reacting to controller input" width="720">
